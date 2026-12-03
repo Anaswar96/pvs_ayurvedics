@@ -18,25 +18,25 @@ export default function LocationSection({ settings, section }: LocationSectionPr
     settings.google_map_directions_url || "https://maps.google.com/?q=Manjeri,+Malappuram,+Kerala";
 
   return (
-    <div className="ayur-card p-6 sm:p-8 bg-white flex flex-col justify-between h-full">
+    <div className="rounded-lg border border-emerald-950/15 p-5 sm:p-8 bg-white text-stone-800 flex flex-col justify-between h-full shadow-lg">
       <div>
         <div className="flex items-center justify-between mb-4">
           <div>
-            <span className="text-[10px] font-bold tracking-widest text-emerald-800 uppercase block mb-1">
+            <span className="text-[10px] font-bold tracking-[0.16em] text-emerald-800 uppercase block mb-1">
               {subtitle}
             </span>
-            <h3 className="text-xl sm:text-2xl font-bold font-serif-ayur text-[#0d3b27]">
+            <h3 className="text-xl sm:text-2xl font-normal font-serif-ayur text-[#0d3b27]">
               {title}
             </h3>
           </div>
           <div className="hidden sm:block text-right">
-            <p className="text-xs font-serif italic text-emerald-800 font-bold">Good Health,</p>
-            <p className="text-[11px] text-stone-500 font-serif italic">Happier Tomorrows</p>
+            <p className="text-xs font-serif-ayur italic text-emerald-800 font-bold">Good Health,</p>
+            <p className="text-[11px] text-stone-500 font-serif-ayur italic">Happier Tomorrows</p>
           </div>
         </div>
 
         {/* Map Preview Graphic */}
-        <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-emerald-900/10 mb-5 bg-emerald-50 group">
+        <div className="relative w-full aspect-[16/9] rounded-md overflow-hidden border border-emerald-900/10 mb-5 bg-emerald-50 group">
           <Image
             src={mapImage}
             alt="PVS Ayurvedics Manjeri Location Map"
@@ -50,7 +50,7 @@ export default function LocationSection({ settings, section }: LocationSectionPr
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-white/95 text-[#0d3b27] text-xs font-bold shadow-md hover:bg-[#0d3b27] hover:text-white transition-all duration-200 flex items-center gap-1.5"
+            className="absolute bottom-3 right-3 px-3 py-1.5 rounded-md bg-white/95 text-[#0d3b27] text-xs font-bold shadow-md hover:bg-[#0d3b27] hover:text-white transition-all duration-200 flex items-center gap-1.5"
           >
             <span>Get Directions</span>
             <ExternalLink className="w-3 h-3" />
@@ -82,7 +82,7 @@ export default function LocationSection({ settings, section }: LocationSectionPr
           href={directionsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl border border-emerald-800/30 text-[#0d3b27] text-xs font-semibold hover:bg-emerald-50 transition-all duration-200 group"
+          className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-md border border-[#0d3b27]/25 text-[#0d3b27] text-xs font-bold tracking-[0.12em] uppercase hover:bg-emerald-50 transition-all duration-200 group"
         >
           <span>Open in Google Maps</span>
           <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />

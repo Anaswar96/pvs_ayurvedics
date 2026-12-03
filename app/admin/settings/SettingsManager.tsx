@@ -214,11 +214,11 @@ export default function SettingsManager({ initialSettings }: SettingsManagerProp
                     type="text"
                     value={settings.whatsapp_number}
                     onChange={(e) => handleFieldChange("whatsapp_number", e.target.value)}
-                    placeholder="+919061853542"
+                    placeholder="+919496833542"
                     className="w-full px-3.5 py-2.5 bg-white border border-stone-200 rounded-xl font-mono text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                   />
                   <p className="text-[11px] text-stone-400 mt-1">
-                    With country code (e.g. <code>+919061853542</code> or <code>919061853542</code>).
+                    With country code (e.g. <code>+919496833542</code> or <code>919496833542</code>).
                   </p>
                 </div>
 

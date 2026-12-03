@@ -16,7 +16,7 @@ interface ProductsSectionProps {
 }
 
 function useBreakpointItems() {
-  const [itemsVisible, setItemsVisible] = useState(1);
+  const [itemsVisible, setItemsVisible] = useState(2);
 
   useEffect(() => {
     const calc = () => {
@@ -24,6 +24,7 @@ function useBreakpointItems() {
       if (w >= 1280) setItemsVisible(4);
       else if (w >= 1024) setItemsVisible(3);
       else if (w >= 640) setItemsVisible(2);
+      else if (w >= 360) setItemsVisible(2);
       else setItemsVisible(1);
     };
     calc();
@@ -41,15 +42,13 @@ export default function ProductsSection({
   banners,
   whatsappNumber,
 }: ProductsSectionProps) {
-  if (section && !section.is_visible) return null;
-
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const itemsVisible = useBreakpointItems();
 
   // Touch drag
-  const touchStartX = useRef<number | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   const title = section?.title || "Pure Ayurvedic Products for Everyday Wellness";
   const subtitle = section?.subtitle || "OUR PRODUCTS";
@@ -82,20 +81,16 @@ export default function ProductsSection({
 
   const totalItems = filteredProducts.length;
   const maxIndex = Math.max(0, totalItems - itemsVisible);
+  const safeIndex = Math.min(currentIndex, maxIndex);
 
-  // Reset on category change
-  useEffect(() => {
+  const handleCategoryChange = (slug: string) => {
+    setActiveCategory(slug);
     setCurrentIndex(0);
-  }, [activeCategory]);
-
-  // Clamp when itemsVisible changes (e.g. resize)
-  useEffect(() => {
-    setCurrentIndex((prev) => Math.min(prev, maxIndex));
-  }, [maxIndex]);
+  };
 
   const goPrev = useCallback(() => {
-    setCurrentIndex((prev) => Math.max(prev - 1, 0));
-  }, []);
+    setCurrentIndex((prev) => Math.max(Math.min(prev, maxIndex) - 1, 0));
+  }, [maxIndex]);
 
   const goNext = useCallback(() => {
     setCurrentIndex((prev) => Math.min(prev + 1, maxIndex));
@@ -106,63 +101,68 @@ export default function ProductsSection({
     [maxIndex]
   );
 
-  // Touch swipe
+  // Touch swipe (only when clearly horizontal so vertical scrolling works smoothly)
   const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
+    touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
   };
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const diff = touchStartX.current - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 40) {
-      diff > 0 ? goNext() : goPrev();
+    if (touchStart.current === null) return;
+    const diffX = touchStart.current.x - e.changedTouches[0].clientX;
+    const diffY = touchStart.current.y - e.changedTouches[0].clientY;
+    if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY) * 1.25) {
+      if (diffX > 0) goNext();
+      else goPrev();
     }
-    touchStartX.current = null;
+    touchStart.current = null;
   };
+
+  if (section && !section.is_visible) return null;
 
   // Card width percentage = 100 / itemsVisible
   const cardWidthPct = 100 / itemsVisible;
-  // Translate = currentIndex * cardWidthPct %
-  const translatePct = currentIndex * cardWidthPct;
+  // Translate = safeIndex * cardWidthPct %
+  const translatePct = safeIndex * cardWidthPct;
 
-  const canGoPrev = currentIndex > 0;
-  const canGoNext = currentIndex < maxIndex;
+  const canGoPrev = safeIndex > 0;
+  const canGoNext = safeIndex < maxIndex;
 
-  // How many dots to show (cap at 8 for readability)
-  const dotsCount = Math.min(totalItems, 8);
+  // How many dots to show (cap at 6 for readability on mobile)
+  const totalSteps = maxIndex + 1;
+  const dotsCount = Math.min(totalSteps, 6);
 
   return (
-    <section id="products" className="py-14 lg:py-20 bg-ayur-cream relative">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="products" className="py-12 sm:py-16 lg:py-24 bg-[#fcfbf7] relative overflow-x-clip">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
 
         {/* ── Section Header ── */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 lg:mb-10 gap-4">
-          <div className="space-y-1.5">
-            <span className="text-xs font-bold tracking-widest text-emerald-800 uppercase">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-8 lg:mb-10 gap-3 sm:gap-4">
+          <div className="space-y-2">
+            <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.18em] text-emerald-800 uppercase block">
               {subtitle}
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0d3b27] font-serif-ayur leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#0d3b27] font-serif-ayur leading-[1.12]">
               {title}
             </h2>
           </div>
           <Link
             href="/products"
-            className="hidden sm:inline-flex items-center gap-2 text-sm font-bold text-[#0d3b27] hover:text-[#165b33] transition-colors group flex-shrink-0"
+            className="hidden sm:inline-flex items-center gap-2 text-sm font-medium text-[#0d3b27] border-b border-[#0d3b27]/40 hover:border-[#0d3b27] pb-0.5 transition-colors group flex-shrink-0"
           >
-            <span>View All Products</span>
+            <span>View all formulations</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
 
         {/* ── Category Tabs ── */}
         {categories.length > 0 && (
-          <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-8 scrollbar-none">
+          <div className="flex items-center gap-2 overflow-x-auto overscroll-x-contain max-w-full pb-2.5 mb-6 sm:mb-8 scrollbar-none">
             <button
               type="button"
-              onClick={() => setActiveCategory("all")}
-              className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 flex-shrink-0 ${
+              onClick={() => handleCategoryChange("all")}
+              className={`px-4 py-2 rounded-md text-xs font-semibold whitespace-nowrap transition-all duration-200 flex-shrink-0 ${
                 activeCategory === "all"
-                  ? "bg-[#0d3b27] text-white shadow-sm"
-                  : "bg-white text-stone-600 hover:bg-stone-100 border border-stone-200"
+                  ? "bg-[#0d3b27] text-white shadow-xs"
+                  : "bg-white text-stone-600 hover:bg-emerald-50 border border-[#0d3b27]/15"
               }`}
             >
               All Products
@@ -171,11 +171,11 @@ export default function ProductsSection({
               <button
                 key={cat.id}
                 type="button"
-                onClick={() => setActiveCategory(cat.slug)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 flex-shrink-0 ${
+                onClick={() => handleCategoryChange(cat.slug)}
+                className={`px-4 py-2 rounded-md text-xs font-semibold whitespace-nowrap transition-all duration-200 flex-shrink-0 ${
                   activeCategory === cat.slug
-                    ? "bg-[#0d3b27] text-white shadow-sm"
-                    : "bg-white text-stone-600 hover:bg-stone-100 border border-stone-200"
+                    ? "bg-[#0d3b27] text-white shadow-xs"
+                    : "bg-white text-stone-600 hover:bg-emerald-50 border border-[#0d3b27]/15"
                 }`}
               >
                 {cat.name}
@@ -188,7 +188,7 @@ export default function ProductsSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
           {/* ── Products Slider ── */}
-          <div className="lg:col-span-8 xl:col-span-9">
+          <div className="lg:col-span-8 xl:col-span-9 min-w-0">
             {filteredProducts.length === 0 ? (
               <div className="p-12 text-center bg-white rounded-3xl border border-dashed border-stone-200">
                 <p className="text-stone-500 text-sm">No products in this category yet.</p>
@@ -197,7 +197,7 @@ export default function ProductsSection({
               <div>
                 {/* Slider Viewport */}
                 <div
-                  className="overflow-hidden"
+                  className="overflow-hidden touch-pan-y pb-3"
                   onTouchStart={handleTouchStart}
                   onTouchEnd={handleTouchEnd}
                 >
@@ -209,7 +209,7 @@ export default function ProductsSection({
                     {filteredProducts.map((prod) => (
                       <div
                         key={prod.id}
-                        className="flex-none px-2"
+                        className="flex-none pl-1.5 pr-2.5 sm:px-2"
                         style={{ width: `${cardWidthPct}%` }}
                       >
                         <ProductCard product={prod} whatsappNumber={whatsappNumber} />
@@ -266,20 +266,20 @@ export default function ProductsSection({
                         aria-label={`Go to slide ${i + 1}`}
                         className={`
                           rounded-full transition-all duration-300 border-0
-                          ${i === currentIndex
+                          ${i === safeIndex
                             ? "w-6 h-2 bg-[#0d3b27]"
                             : "w-2 h-2 bg-stone-300 hover:bg-[#0d3b27]/40"}
                         `}
                       />
                     ))}
-                    {totalItems > 8 && (
-                      <span className="text-[10px] text-stone-400 ml-0.5">+{totalItems - 8}</span>
+                    {totalSteps > 6 && (
+                      <span className="text-[10px] text-stone-400 ml-0.5">+{totalSteps - 6}</span>
                     )}
                   </div>
 
                   {/* Counter */}
-                  <span className="text-xs text-stone-500 font-medium hidden sm:block">
-                    {currentIndex + 1}–{Math.min(currentIndex + itemsVisible, totalItems)}{" "}
+                  <span className="text-[11px] sm:text-xs text-stone-500 font-medium">
+                    {safeIndex + 1}–{Math.min(safeIndex + itemsVisible, totalItems)}{" "}
                     <span className="text-stone-400">of {totalItems}</span>
                   </span>
                 </div>
@@ -339,9 +339,9 @@ export default function ProductsSection({
         <div className="mt-8 flex justify-center sm:hidden">
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#0d3b27] text-white text-sm font-bold hover:bg-[#165b33] transition-all duration-200 shadow-md shadow-emerald-950/20 group"
+            className="w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-[#0d3b27] text-white text-xs font-bold tracking-[0.12em] uppercase hover:bg-[#165b33] transition-all duration-200 shadow-sm group"
           >
-            <span>View All Products</span>
+            <span>View All Formulations</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>

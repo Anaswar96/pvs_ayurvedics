@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     siteName: "PVS Ayurvedics",
     images: [
       {
-        url: "/images/hero-ayurvedic.svg",
+        url: "/images/hero-banner-premium.jpg",
         width: 1200,
         height: 630,
         alt: "PVS Ayurvedics Manjeri Kerala",

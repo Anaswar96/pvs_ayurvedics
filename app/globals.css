@@ -18,13 +18,25 @@
     --card-bg: #ffffff;
   }
 
+  html {
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    scroll-behavior: smooth;
+    max-width: 100%;
+  }
+
   body {
     background-color: var(--cream);
     color: var(--text-main);
     font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    overflow-x: hidden;
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    max-width: 100%;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
   }
 
   h1, h2, h3, .font-serif-ayur {
@@ -69,18 +81,32 @@
   border-color: #e2ebe4;
 }
 
-/* Luxury Card & Glassmorphism styles */
+/* Luxury Card & Editorial styles */
 .ayur-card {
   background: #ffffff;
-  border: 1px solid #e7eee9;
-  border-radius: 1rem;
+  border: 1px solid #e2ebe4;
+  border-radius: 0.75rem;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ayur-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 30px -10px rgba(13, 59, 39, 0.08);
-  border-color: #c8decb;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 28px -12px rgba(13, 59, 39, 0.1);
+  border-color: #b7d2be;
+}
+
+/* Signature architectural offset block frame */
+.ayur-offset-frame {
+  box-shadow: 10px 10px 0px 0px #0d3b27;
+}
+
+.ayur-offset-frame-soft {
+  box-shadow: 8px 8px 0px 0px rgba(13, 59, 39, 0.14);
+}
+
+/* Angled editorial cutout for heritage/story section */
+.ayur-cutout-frame {
+  clip-path: polygon(0 10%, 18% 0, 82% 0, 100% 10%, 100% 100%, 0 100%);
 }
 
 .ayur-glass {
@@ -115,6 +141,16 @@
 
 .animate-pulse-subtle {
   animation: pulse-subtle 3s infinite ease-in-out;
+}
+
+/* Hide scrollbars on horizontal touch scrollers */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 /* Malayalam font rendering enhancer */

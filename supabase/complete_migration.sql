@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS public.site_settings (
   malayalam_headline TEXT DEFAULT 'ആരോഗ്യത്തിന് ആയുർവേദത്തിന്റെ കരുതൽ',
   malayalam_tagline TEXT DEFAULT 'ആരോഗ്യത്തിന് ആയുർവേദത്തിന്റെ കരുതൽ - Traditional care for a healthier tomorrow',
   phone TEXT NOT NULL DEFAULT '+91 9061-853-542',
-  whatsapp_number TEXT NOT NULL DEFAULT '+919061853542',
+  whatsapp_number TEXT NOT NULL DEFAULT '+919496833542',
   email TEXT NOT NULL DEFAULT 'info@pvsayurvedics.com',
   address TEXT NOT NULL DEFAULT 'Court Road, Manjeri, Malappuram District, Kerala 676121, India',
   city TEXT NOT NULL DEFAULT 'Manjeri',
@@ -444,7 +444,7 @@ INSERT INTO public.site_settings (
   'ആരോഗ്യത്തിന് ആയുർവേദത്തിന്റെ കരുതൽ',
   'ആരോഗ്യത്തിന് ആയുർവേദത്തിന്റെ കരുതൽ - Traditional care for a healthier tomorrow',
   '+91 9061-853-542',
-  '+919061853542',
+  '+919496833542',
   'info@pvsayurvedics.com',
   'Court Road, Manjeri, Malappuram District, Kerala 676121, India',
   'Manjeri',
@@ -493,9 +493,9 @@ INSERT INTO public.website_sections (
   'Explore Our Products',
   '/products',
   'Chat on WhatsApp',
-  'https://wa.me/919061853542?text=Hello%20PVS%20Ayurvedics,%20I%20would%20like%20to%20know%20more%20about%20your%20Ayurvedic%20products.',
-  '/images/hero-ayurvedic.svg',
-  '/images/hero-ayurvedic.svg',
+  'https://wa.me/919496833542?text=Hello%20PVS%20Ayurvedics,%20I%20would%20like%20to%20know%20more%20about%20your%20Ayurvedic%20products.',
+  '/images/hero-banner-premium.jpg',
+  '/images/hero-banner-premium.jpg',
   true,
   1
 ),
@@ -568,7 +568,7 @@ INSERT INTO public.website_sections (
   'Book a Consultation',
   '/enquiry',
   'Chat on WhatsApp',
-  'https://wa.me/919061853542?text=Hello%20PVS%20Ayurvedics,%20I%20want%20to%20book%20an%20Ayurvedic%20consultation.',
+  'https://wa.me/919496833542?text=Hello%20PVS%20Ayurvedics,%20I%20want%20to%20book%20an%20Ayurvedic%20consultation.',
   '/images/journey-banner.svg',
   NULL,
   true,
@@ -983,8 +983,7 @@ INSERT INTO public.navigation_items (label, path, sort_order, is_active, is_exte
 ('About Us', '/about', 2, true, false),
 ('Products', '/products', 3, true, false),
 ('Services', '/services', 4, true, false),
-('Our Approach', '/about#approach', 5, true, false),
-('Contact', '/contact', 6, true, false)
+('Contact', '/contact', 5, true, false)
 ON CONFLICT DO NOTHING;
 
 -- 11. Initial Sample Enquiries (for Admin Dashboard preview)

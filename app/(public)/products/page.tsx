@@ -44,12 +44,12 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   const currentCategory = categories.find((c) => c.slug === category);
 
   return (
-    <div className="py-10 lg:py-16 bg-ayur-cream min-h-screen">
+    <div className="py-8 sm:py-10 lg:py-16 bg-ayur-cream min-h-screen">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header Breadcrumb & Title */}
-        <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
-          <div className="inline-flex items-center gap-2 text-xs text-stone-500 font-medium">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-3">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 text-xs text-stone-500 font-medium">
             <Link href="/" className="hover:text-[#0d3b27]">Home</Link>
             <span>/</span>
             <span className="text-[#0d3b27] font-semibold">Products</span>
@@ -83,14 +83,14 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                 name="search"
                 defaultValue={search}
                 placeholder="Search by product name or herb..."
-                className="w-full pl-10 pr-24 py-2 text-xs sm:text-sm bg-stone-50 border border-stone-200 rounded-full focus:outline-none focus:ring-2 focus:ring-[#0d3b27] focus:bg-white"
+                className="w-full pl-5 pr-14 py-2.5 text-base sm:text-sm bg-stone-50 border border-emerald-900/15 rounded-full focus:outline-none focus:ring-2 focus:ring-[#0d3b27]/20 focus:border-[#0d3b27] focus:bg-white transition-all"
               />
-              <Search className="w-4 h-4 text-stone-400 absolute left-3.5" />
               <button
                 type="submit"
-                className="absolute right-1 px-3.5 py-1.5 bg-[#0d3b27] text-white text-xs font-semibold rounded-full hover:bg-[#165b33] transition-colors"
+                aria-label="Search"
+                className="absolute right-1.5 w-8 h-8 flex items-center justify-center bg-gradient-to-r from-[#0d3b27] to-[#165b33] text-white rounded-full shadow-sm hover:shadow-md hover:brightness-110 active:scale-95 transition-all"
               >
-                Search
+                <Search className="w-4 h-4" />
               </button>
             </form>
 
@@ -157,7 +157,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
             {products.map((product) => (
               <ProductCard
                 key={product.id}

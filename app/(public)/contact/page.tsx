@@ -25,8 +25,8 @@ export default async function ContactPage() {
   );
 
   return (
-    <div className="py-10 lg:py-16 bg-ayur-cream min-h-screen">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div className="py-8 sm:py-10 lg:py-16 bg-ayur-cream min-h-screen">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
         
         {/* Breadcrumbs & Title */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
@@ -46,7 +46,7 @@ export default async function ContactPage() {
         </div>
 
         {/* 4 Quick Contact Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
           <div className="ayur-card p-5 bg-white space-y-2">
             <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#0d3b27] flex items-center justify-center">
               <Phone className="w-5 h-5" />
@@ -98,12 +98,12 @@ export default async function ContactPage() {
         </div>
 
         {/* 2-Column: Form + Location & Map */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          <div className="lg:col-span-7">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-stretch">
+          <div className="lg:col-span-7 min-w-0">
             <EnquirySection products={products} services={services} />
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 min-w-0">
             <LocationSection settings={settings} />
           </div>
         </div>

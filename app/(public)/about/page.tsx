@@ -44,8 +44,8 @@ export default async function AboutPage() {
   ];
 
   return (
-    <div className="py-10 lg:py-16 bg-ayur-cream min-h-screen">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <div className="py-8 sm:py-10 lg:py-16 bg-ayur-cream min-h-screen">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-16">
         
         {/* Header Breadcrumb & Title */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
@@ -56,7 +56,7 @@ export default async function AboutPage() {
           </div>
 
           <span className="text-xs font-bold tracking-widest text-emerald-800 uppercase block">
-            OUR STORY &amp; HERITAGE
+            OUR STORY, HERITAGE &amp; APPROACH
           </span>
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0d3b27] font-serif-ayur">
@@ -69,7 +69,7 @@ export default async function AboutPage() {
         </div>
 
         {/* Legacy & Visual Section */}
-        <div className="bg-white p-6 sm:p-12 rounded-3xl border border-emerald-900/10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div id="heritage" className="bg-white p-5 sm:p-12 rounded-3xl border border-emerald-900/10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 items-center scroll-mt-24">
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider">
               AUTHENTIC KERALA AYURVEDA
@@ -91,7 +91,7 @@ export default async function AboutPage() {
               </p>
             </div>
 
-            <div className="pt-2 flex items-center gap-6 text-xs text-stone-500">
+            <div className="pt-2 flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-stone-500">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-700" />
                 <span>Certified Pure Ingredients</span>
@@ -115,18 +115,21 @@ export default async function AboutPage() {
           </div>
         </div>
 
-        {/* 4 Core Pillars */}
+        {/* Our Approach & 4 Core Pillars */}
         <div id="approach" className="space-y-8 scroll-mt-24">
-          <div className="text-center max-w-2xl mx-auto">
-            <span className="text-xs font-bold tracking-widest text-emerald-800 uppercase block mb-1">
-              OUR GUIDING PRINCIPLES
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <span className="text-xs font-bold tracking-widest text-emerald-800 uppercase block">
+              OUR APPROACH &amp; GUIDING PRINCIPLES
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#0d3b27] font-serif-ayur">
               How We Nurture Your Health
             </h2>
+            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Our approach blends classical Kerala Ayurvedic wisdom with thoughtful, personalized care—focusing on root-cause balance, botanical purity, and lasting family wellness.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {coreValues.map((val, idx) => {
               const IconComp = val.icon;
               return (
@@ -149,7 +152,7 @@ export default async function AboutPage() {
         </div>
 
         {/* Clinic Location & CTA Banner */}
-        <div className="bg-[#0d3b27] text-white p-8 sm:p-12 rounded-3xl relative overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="bg-[#0d3b27] text-white p-6 sm:p-12 rounded-3xl relative overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
           <div className="lg:col-span-8 space-y-3">
             <div className="flex items-center gap-2 text-emerald-300 text-xs font-bold uppercase tracking-wider">
               <MapPin className="w-4 h-4" />

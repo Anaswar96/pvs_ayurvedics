@@ -517,11 +517,68 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   }
 
   const persisted = getPersistedSettings();
-  return {
+  const merged = {
     ...localStore.settings,
     ...dbSettings,
     ...(persisted || {}),
   };
+
+  if (
+    !merged.whatsapp_number ||
+    merged.whatsapp_number.replace(/[^0-9]/g, "") === "919061853542"
+  ) {
+    merged.whatsapp_number = "+919496833542";
+  }
+
+  return merged;
+}
+
+function normalizeSectionDefaults(s: WebsiteSection): WebsiteSection {
+  let updated = s;
+  if (updated.secondary_cta_url?.includes("919061853542")) {
+    updated = {
+      ...updated,
+      secondary_cta_url: updated.secondary_cta_url.replace("919061853542", "919496833542"),
+    };
+  }
+  if (updated.section_key === "hero") {
+    const isLegacyHeroUrl = (url?: string | null) =>
+      Boolean(
+        url &&
+          (url.includes("if4tk6fzoyyybuzccooh.webp") ||
+            url.includes("hero-ayurvedic.svg") ||
+            url.includes("hero-ayurvedic.png"))
+      );
+    const rawBanners = updated.meta_data?.hero_banners as
+      | Array<{ id: string; image_url: string; link?: string }>
+      | undefined;
+    const hasLegacyBanner =
+      isLegacyHeroUrl(updated.image_url) ||
+      isLegacyHeroUrl(updated.mobile_image_url) ||
+      (Array.isArray(rawBanners) && rawBanners.some((b) => isLegacyHeroUrl(b?.image_url)));
+    if (hasLegacyBanner) {
+      updated = {
+        ...updated,
+        image_url: isLegacyHeroUrl(updated.image_url)
+          ? "/images/hero-banner-premium.jpg"
+          : updated.image_url,
+        mobile_image_url: isLegacyHeroUrl(updated.mobile_image_url)
+          ? "/images/hero-banner-premium.jpg"
+          : updated.mobile_image_url,
+        meta_data: {
+          ...(updated.meta_data || {}),
+          hero_banners: Array.isArray(rawBanners)
+            ? rawBanners.map((b) =>
+                isLegacyHeroUrl(b?.image_url)
+                  ? { ...b, image_url: "/images/hero-banner-premium.jpg" }
+                  : b
+              )
+            : rawBanners,
+        },
+      };
+    }
+  }
+  return updated;
 }
 
 export async function getWebsiteSections(): Promise<WebsiteSection[]> {
@@ -554,6 +611,7 @@ export async function getWebsiteSections(): Promise<WebsiteSection[]> {
 
   return (merged.length > 0 ? merged : localStore.sections)
     .filter((s) => s.is_visible)
+    .map(normalizeSectionDefaults)
     .sort((a, b) => a.sort_order - b.sort_order);
 }
 
@@ -585,9 +643,9 @@ export async function getAllWebsiteSections(): Promise<WebsiteSection[]> {
     }
   }
 
-  return (merged.length > 0 ? merged : localStore.sections).sort(
-    (a, b) => a.sort_order - b.sort_order
-  );
+  return (merged.length > 0 ? merged : localStore.sections)
+    .map(normalizeSectionDefaults)
+    .sort((a, b) => a.sort_order - b.sort_order);
 }
 
 export async function getTrustPoints(): Promise<TrustPoint[]> {
@@ -899,6 +957,9 @@ export async function getAllTestimonialsAdmin(): Promise<Testimonial[]> {
 }
 
 export async function getNavigationItems(): Promise<NavigationItem[]> {
+  const isNotOurApproach = (item: NavigationItem) =>
+    item.path !== "/about#approach" && item.label.trim().toLowerCase() !== "our approach";
+
   try {
     const supabase = await createServerSupabaseClient();
     const { data, error } = await supabase
@@ -907,12 +968,14 @@ export async function getNavigationItems(): Promise<NavigationItem[]> {
       .eq("is_active", true)
       .order("sort_order", { ascending: true });
     if (!error && data && data.length > 0) {
-      return data as NavigationItem[];
+      return (data as NavigationItem[]).filter(isNotOurApproach);
     }
   } catch {
     // Fallback gracefully
   }
-  return localStore.navigationItems.filter((n) => n.is_active).sort((a, b) => a.sort_order - b.sort_order);
+  return localStore.navigationItems
+    .filter((n) => n.is_active && isNotOurApproach(n))
+    .sort((a, b) => a.sort_order - b.sort_order);
 }
 
 export async function getEnquiries(options?: {

@@ -84,11 +84,11 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     : [product.main_image];
 
   return (
-    <div className="py-10 lg:py-16 bg-ayur-cream min-h-screen">
+    <div className="py-8 sm:py-10 lg:py-16 bg-ayur-cream min-h-screen">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Breadcrumb */}
-        <div className="inline-flex items-center gap-2 text-xs text-stone-500 font-medium mb-8">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-500 font-medium mb-6 sm:mb-8">
           <Link href="/" className="hover:text-[#0d3b27]">Home</Link>
           <span>/</span>
           <Link href="/products" className="hover:text-[#0d3b27]">Products</Link>
@@ -108,11 +108,11 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </div>
 
         {/* Main Product Hero Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 bg-white p-6 sm:p-10 rounded-3xl border border-emerald-900/10 shadow-sm mb-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 bg-white p-4 sm:p-10 rounded-3xl border border-emerald-900/10 shadow-sm mb-10 sm:mb-14">
           
           {/* Left: Product Images Gallery */}
-          <div className="lg:col-span-5 space-y-4">
-            <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-stone-50 border border-stone-100 flex items-center justify-center p-6">
+          <div className="lg:col-span-5 min-w-0 space-y-4">
+            <div className="relative w-full aspect-[4/3] sm:aspect-square rounded-2xl overflow-hidden bg-stone-50 border border-stone-100 flex items-center justify-center p-4 sm:p-6">
               <Image
                 src={product.main_image}
                 alt={product.name}
@@ -143,7 +143,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           </div>
 
           {/* Right: Product Details & Actions */}
-          <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
+          <div className="lg:col-span-7 min-w-0 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               
               {/* Category & SKU Badges */}
@@ -204,7 +204,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 </a>
               </div>
 
-              <div className="flex items-center justify-between text-xs text-stone-500 pt-2 px-1">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 text-xs text-stone-500 pt-2 px-1">
                 <span className="flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-700" />
                   100% Quality Tested
@@ -213,7 +213,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   <Leaf className="w-4 h-4 text-emerald-700" />
                   Pure Natural Herbs
                 </span>
-                <span className="flex items-center gap-1.5 hidden sm:inline-flex">
+                <span className="flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4 text-emerald-700" />
                   Manjeri Clinic Support
                 </span>
@@ -225,7 +225,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </div>
 
         {/* Detailed Information Tabs / Panels */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-12 sm:mb-16">
           
           {/* Key Ingredients */}
           {product.ingredients && product.ingredients.length > 0 && (
@@ -311,7 +311,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
               {relatedProducts.map((p) => (
                 <ProductCard
                   key={p.id}

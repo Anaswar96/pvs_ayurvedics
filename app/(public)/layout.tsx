@@ -1,31 +1,40 @@
 import React from "react";
 import Header from "@/components/public/Header";
-import AnnouncementBar from "@/components/public/AnnouncementBar";
 import Footer from "@/components/public/Footer";
 import FloatingWhatsApp from "@/components/public/FloatingWhatsApp";
-import { getSiteSettings, getAnnouncements, getNavigationItems } from "@/lib/supabase/queries";
+import { getSiteSettings, getNavigationItems, getProducts } from "@/lib/supabase/queries";
 
 export default async function PublicLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [settings, announcements, navigationItems] = await Promise.all([
+  const [settings, navigationItems, products] = await Promise.all([
     getSiteSettings(),
-    getAnnouncements(),
     getNavigationItems(),
+    getProducts({ featuredOnly: false }),
   ]);
 
-  return (
-    <div className="flex flex-col min-h-screen bg-ayur-cream">
-      {/* Dynamic Announcement Bar */}
-      <AnnouncementBar announcements={announcements} />
+  const searchProducts = products.map((p) => ({
+    id: p.id,
+    name: p.name,
+    slug: p.slug,
+    short_description: p.short_description,
+    main_image: p.main_image,
+    categoryName: p.category?.name || null,
+  }));
 
+  return (
+    <div id="top" className="flex flex-col min-h-screen w-full overflow-x-clip bg-ayur-cream">
       {/* Main Header & Navbar */}
-      <Header settings={settings} navigationItems={navigationItems} />
+      <Header
+        settings={settings}
+        navigationItems={navigationItems}
+        searchProducts={searchProducts}
+      />
 
       {/* Page Content */}
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 w-full min-w-0 overflow-x-clip">{children}</main>
 
       {/* Floating WhatsApp Action Button (Sticky on right corner of every page) */}
       <FloatingWhatsApp

@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS public.site_settings (
   malayalam_headline TEXT DEFAULT 'ആരോഗ്യത്തിന് ആയുർവേദത്തിന്റെ കരുതൽ',
   malayalam_tagline TEXT DEFAULT 'ആരോഗ്യത്തിന് ആയുർവേദത്തിന്റെ കരുതൽ - Traditional care for a healthier tomorrow',
   phone TEXT NOT NULL DEFAULT '+91 9061-853-542',
-  whatsapp_number TEXT NOT NULL DEFAULT '+919061853542',
+  whatsapp_number TEXT NOT NULL DEFAULT '+919496833542',
   whatsapp_sticky_enabled BOOLEAN DEFAULT true,
   whatsapp_default_message TEXT DEFAULT 'Hello PVS Ayurvedics, I would like to inquire about your Ayurvedic treatments and products.',
   whatsapp_button_label TEXT DEFAULT 'Chat with Us',

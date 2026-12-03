@@ -11,7 +11,7 @@ interface FloatingWhatsAppProps {
 }
 
 export default function FloatingWhatsApp({
-  phoneNumber = "+919061853542",
+  phoneNumber = "+919496833542",
   message = "Hello PVS Ayurvedics, I would like to inquire about your Ayurvedic treatments and products.",
   buttonLabel = "Chat with Us",
   enabled = true,
@@ -30,7 +30,7 @@ export default function FloatingWhatsApp({
         target="_blank"
         rel="noopener noreferrer"
         id="whatsapp-sticky-button"
-        className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2.5 bg-gradient-to-r from-[#25D366] to-[#128C7E] text-white px-3.5 py-3 sm:px-4 sm:py-3 rounded-full shadow-[0_8px_25px_rgba(37,211,102,0.4)] hover:shadow-[0_12px_32px_rgba(37,211,102,0.6)] hover:scale-105 active:scale-95 transition-all duration-300 group border border-emerald-300/30"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2 sm:gap-2.5 bg-gradient-to-r from-[#25D366] to-[#128C7E] text-white px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-full shadow-[0_8px_25px_rgba(37,211,102,0.4)] hover:shadow-[0_12px_32px_rgba(37,211,102,0.6)] hover:scale-105 active:scale-95 transition-all duration-300 group border border-emerald-300/30"
         aria-label={buttonLabel || "Chat on WhatsApp with PVS Ayurvedics"}
       >
         {/* Pulsing halo wave */}
@@ -38,7 +38,7 @@ export default function FloatingWhatsApp({
 
         {/* WhatsApp Official Vector Icon */}
         <svg
-          className="w-6 h-6 shrink-0 fill-current drop-shadow-sm transition-transform duration-300 group-hover:rotate-12"
+          className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 fill-current drop-shadow-sm transition-transform duration-300 group-hover:rotate-12"
           viewBox="0 0 24 24"
           aria-hidden="true"
         >
