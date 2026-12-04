@@ -13,12 +13,20 @@ interface CtaBannerProps {
 export default function CtaBanner({ section, settings }: CtaBannerProps) {
   if (section && !section.is_visible) return null;
 
-  const title = section?.title || "Your Wellness Journey Starts Here.";
+  const rawTitle = section?.title?.trim();
+  const rawDescription = section?.content?.trim();
+  const title =
+    !rawTitle || rawTitle === "Your Wellness Journey Starts Here."
+      ? "നിങ്ങളുടെ ആരോഗ്യയാത്ര ഇവിടെ ആരംഭിക്കുന്നു"
+      : rawTitle;
   const description =
-    section?.content || "Have a question or need guidance? Our team is here to help.";
+    !rawDescription ||
+    rawDescription === "Have a question or need guidance? Our team is here to help."
+      ? "സംശയങ്ങളോ മാർഗ്ഗനിർദ്ദേശമോ ആവശ്യമുണ്ടോ? സഹായിക്കാൻ ഞങ്ങളുടെ ടീം ഒപ്പമുണ്ട്."
+      : rawDescription;
   const ctaText = section?.cta_text || "Book a Consultation";
   const ctaUrl = section?.cta_url || "/enquiry";
-  const bgImage = section?.image_url;
+  const bgImage = section?.image_url && !section.image_url.endsWith(".svg") ? section.image_url : null;
   const whatsappUrl =
     section?.secondary_cta_url ||
     getWhatsAppLink(
@@ -27,7 +35,7 @@ export default function CtaBanner({ section, settings }: CtaBannerProps) {
     );
 
   return (
-    <div className="bg-[#0d3b27] text-white rounded-xl p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between h-full min-h-[320px] sm:min-h-[380px] shadow-md border border-[#0d3b27]">
+    <div className="bg-[#0d3b27] text-white rounded-2xl p-7 sm:p-10 relative overflow-hidden flex flex-col justify-between h-full min-h-[320px] sm:min-h-[360px] shadow-[0_14px_34px_-16px_rgba(7,34,19,0.45)] border border-[#0d3b27]">
       {/* Background Image if configured */}
       {bgImage && (
         <div className="absolute inset-0 z-0">
@@ -48,10 +56,10 @@ export default function CtaBanner({ section, settings }: CtaBannerProps) {
         <span className="text-[10px] font-bold tracking-[0.18em] text-[#dfba73] uppercase block">
           Begin Your Care
         </span>
-        <h3 className="text-2xl sm:text-3xl font-normal font-serif-ayur text-white leading-tight">
+        <h3 className="text-xl sm:text-2xl lg:text-[26px] font-bold font-serif-ayur text-white leading-snug malayalam-text">
           {title}
         </h3>
-        <p className="text-xs sm:text-sm text-emerald-100/85 leading-relaxed max-w-sm">
+        <p className="text-xs sm:text-sm text-emerald-100/85 leading-relaxed max-w-sm malayalam-text">
           {description}
         </p>
       </div>

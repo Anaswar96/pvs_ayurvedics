@@ -4,7 +4,6 @@ import AboutSection from "@/components/public/AboutSection";
 import ProductsSection from "@/components/public/ProductsSection";
 import ServicesSection from "@/components/public/ServicesSection";
 import KeralaHeritage from "@/components/public/KeralaHeritage";
-import TestimonialsSection from "@/components/public/TestimonialsSection";
 import CtaBanner from "@/components/public/CtaBanner";
 import EnquirySection from "@/components/public/EnquirySection";
 import LocationSection from "@/components/public/LocationSection";
@@ -15,8 +14,6 @@ import {
   getCategories,
   getProducts,
   getServices,
-  getBanners,
-  getTestimonials,
 } from "@/lib/supabase/queries";
 
 export const revalidate = 60; // ISR revalidation every 60 seconds
@@ -29,8 +26,6 @@ export default async function HomePage() {
     categories,
     products,
     services,
-    banners,
-    testimonials,
   ] = await Promise.all([
     getSiteSettings(),
     getWebsiteSections(),
@@ -38,8 +33,6 @@ export default async function HomePage() {
     getCategories(),
     getProducts({ featuredOnly: false }),
     getServices(),
-    getBanners(),
-    getTestimonials(),
   ]);
 
   // Find individual section configurations by key
@@ -68,7 +61,7 @@ export default async function HomePage() {
       />
 
       {/* 3. Kerala Heritage & Wellness Journey Visual Duo */}
-      <section className="py-10 sm:py-14 bg-[#fcfbf7] overflow-x-clip">
+      <section className="py-12 sm:py-16 bg-[#f4efe4] border-b border-[#0d3b27]/10 overflow-x-clip">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
             <div className="lg:col-span-7 min-w-0">
@@ -84,23 +77,15 @@ export default async function HomePage() {
       {/* 4. Deep Forest-Emerald Brand & Approach Band with Angled Cutout */}
       <AboutSection section={aboutSection} />
 
-      {/* 5. Products Showcase (Category Tabs + Architectural Product Slider) */}
+      {/* 5. Products Showcase (Category Tabs + Auto-Scrolling Marquee) */}
       <ProductsSection
         section={productsSection}
         products={products}
         categories={categories}
-        banners={banners}
         whatsappNumber={settings.whatsapp_number}
       />
 
-      {/* 6. Editorial Giant-Quote Patient Testimonials */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-[#f3efe6] border-y border-emerald-950/10 overflow-x-clip">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-          <TestimonialsSection testimonials={testimonials} />
-        </div>
-      </section>
-
-      {/* 7. Dark Midnight-Emerald Pre-Footer: "Let's find the right care." + Embedded Enquiry & Map */}
+      {/* 6. Dark Midnight-Emerald Pre-Footer: "Let's find the right care." + Embedded Enquiry & Map */}
       <section className="py-12 sm:py-16 lg:py-24 bg-[#092619] text-white overflow-x-clip">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10 sm:space-y-12">
           <div className="max-w-2xl space-y-3">

@@ -1,10 +1,9 @@
 import React from "react";
-import Link from "next/link";
 import { getSiteSettings, getProducts, getServices } from "@/lib/supabase/queries";
 import { getWhatsAppLink } from "@/lib/utils";
 import EnquirySection from "@/components/public/EnquirySection";
 import LocationSection from "@/components/public/LocationSection";
-import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
+import { Phone, Mail, Clock, MessageCircle } from "lucide-react";
 
 export const metadata = {
   title: "Contact Us & Clinic Location | PVS Ayurvedics Manjeri",
@@ -28,14 +27,8 @@ export default async function ContactPage() {
     <div className="py-8 sm:py-10 lg:py-16 bg-ayur-cream min-h-screen">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
         
-        {/* Breadcrumbs & Title */}
+        {/* Header & Title */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 text-xs text-stone-500 font-medium">
-            <Link href="/" className="hover:text-[#0d3b27]">Home</Link>
-            <span>/</span>
-            <span className="text-[#0d3b27] font-semibold">Contact Us</span>
-          </div>
-
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0d3b27] font-serif-ayur">
             We&apos;re Here to Guide Your Health
           </h1>

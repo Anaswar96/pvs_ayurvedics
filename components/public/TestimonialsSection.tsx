@@ -46,6 +46,10 @@ export default function TestimonialsSection({ testimonials }: TestimonialsSectio
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
+      <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.2em] text-emerald-800 uppercase block mb-4">
+        Patient Stories
+      </span>
+
       {/* Oversized Editorial Serif Quotation Mark */}
       <div
         aria-hidden="true"

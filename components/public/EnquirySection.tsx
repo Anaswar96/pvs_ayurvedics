@@ -69,7 +69,7 @@ export default function EnquirySection({
   };
 
   return (
-    <div className={`rounded-lg border border-emerald-950/15 p-5 sm:p-8 bg-white text-stone-800 ${isStandalonePage ? "shadow-xl" : "shadow-lg"}`}>
+    <div className={`rounded-2xl border border-[#0d3b27]/15 p-5 sm:p-8 bg-white text-stone-800 ${isStandalonePage ? "shadow-xl" : "shadow-lg"}`}>
       <div className="mb-6 pb-4 border-b border-stone-100">
         <div className="flex items-center gap-2.5 text-[#0d3b27] mb-1">
           <MessageSquare className="w-5 h-5 text-emerald-800" strokeWidth={1.75} />

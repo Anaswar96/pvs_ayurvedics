@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import {
   getProductBySlug,
@@ -10,6 +9,7 @@ import {
 } from "@/lib/supabase/queries";
 import { getProductWhatsAppLink } from "@/lib/utils";
 import ProductCard from "@/components/public/ProductCard";
+import ProductImageGallery from "@/components/public/ProductImageGallery";
 import EnquirySection from "@/components/public/EnquirySection";
 import {
   MessageCircle,
@@ -74,10 +74,15 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     product.sku
   );
 
-  // Related products in the same category (excluding current)
-  const relatedProducts = allProducts
-    .filter((p) => p.id !== product.id && (p.category_id === product.category_id || !product.category_id))
-    .slice(0, 4);
+  // Related products in the same category (or other catalog picks if category has 1 item)
+  const sameCategoryProducts = allProducts.filter(
+    (p) => p.id !== product.id && p.category_id === product.category_id
+  );
+  const relatedProducts = (
+    sameCategoryProducts.length > 0
+      ? sameCategoryProducts
+      : allProducts.filter((p) => p.id !== product.id)
+  ).slice(0, 4);
 
   const gallery = product.gallery_images && product.gallery_images.length > 0
     ? product.gallery_images
@@ -110,37 +115,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         {/* Main Product Hero Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 bg-white p-4 sm:p-10 rounded-3xl border border-emerald-900/10 shadow-sm mb-10 sm:mb-14">
           
-          {/* Left: Product Images Gallery */}
-          <div className="lg:col-span-5 min-w-0 space-y-4">
-            <div className="relative w-full aspect-[4/3] sm:aspect-square rounded-2xl overflow-hidden bg-stone-50 border border-stone-100 flex items-center justify-center p-4 sm:p-6">
-              <Image
-                src={product.main_image}
-                alt={product.name}
-                fill
-                priority
-                className="object-contain p-6 transition-transform duration-500 hover:scale-105"
-              />
-            </div>
-
-            {/* Gallery Thumbnails */}
-            {gallery.length > 1 && (
-              <div className="flex items-center gap-3 overflow-x-auto pb-2">
-                {gallery.map((img, idx) => (
-                  <div
-                    key={idx}
-                    className="relative w-20 h-20 rounded-xl overflow-hidden bg-stone-50 border border-stone-200 flex-shrink-0 cursor-pointer hover:border-emerald-700"
-                  >
-                    <Image
-                      src={img}
-                      alt={`${product.name} thumbnail ${idx + 1}`}
-                      fill
-                      className="object-contain p-2"
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          {/* Left: Interactive Product Images Gallery */}
+          <ProductImageGallery images={gallery} productName={product.name} />
 
           {/* Right: Product Details & Actions */}
           <div className="lg:col-span-7 min-w-0 flex flex-col justify-between space-y-6">

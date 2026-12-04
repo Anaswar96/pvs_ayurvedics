@@ -18,7 +18,8 @@ export default function AboutSection({ section }: AboutSectionProps) {
     "At PVS Ayurvedics, we bring the wisdom of Ayurveda closer to your everyday life. Our focus is on natural care, thoughtful guidance, and wellness for the entire family.";
   const ctaText = section?.cta_text || "Learn more about us";
   const ctaUrl = section?.cta_url || "/about";
-  const imageSrc = section?.image_url || "/images/story-ayurveda.svg";
+  const rawImage = section?.image_url;
+  const imageSrc = rawImage && !rawImage.endsWith(".svg") ? rawImage : "/images/about-doctor.jpg";
 
   const pillars = [
     { num: "01", title: "Natural Ingredients", desc: "100% pure forest herbs & botanicals" },
@@ -78,14 +79,15 @@ export default function AboutSection({ section }: AboutSectionProps) {
             </div>
           </div>
 
-          {/* Right / Bottom Signature Angled Cutout Image */}
-          <div className="lg:col-span-5 min-w-0 space-y-5">
-            <div className="ayur-cutout-frame relative w-full aspect-[4/3] bg-[#fcfbf7] overflow-hidden shadow-2xl">
+          {/* Right / Bottom Editorial Clinic Portrait */}
+          <div className="lg:col-span-5 min-w-0 space-y-4">
+            <div className="relative w-full max-w-[440px] mx-auto aspect-[1024/935] rounded-2xl bg-[#072213] border border-white/15 overflow-hidden shadow-2xl group">
               <Image
                 src={imageSrc}
-                alt="PVS Ayurvedics Tradition & Story"
+                alt="PVS Ayurvedics Tradition & Care"
                 fill
-                className="object-contain p-6 sm:p-8"
+                sizes="(max-width: 1024px) 100vw, 440px"
+                className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
               />
             </div>
 

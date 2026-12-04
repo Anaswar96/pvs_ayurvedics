@@ -1,5 +1,4 @@
 import React from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { getServices, getSiteSettings } from "@/lib/supabase/queries";
 import { getWhatsAppLink } from "@/lib/utils";
@@ -35,14 +34,8 @@ export default async function ServicesPage() {
     <div className="py-8 sm:py-10 lg:py-16 bg-ayur-cream min-h-screen">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header Breadcrumb & Title */}
+        {/* Header & Title */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-14 space-y-3">
-          <div className="inline-flex items-center gap-2 text-xs text-stone-500 font-medium">
-            <Link href="/" className="hover:text-[#0d3b27]">Home</Link>
-            <span>/</span>
-            <span className="text-[#0d3b27] font-semibold">Services</span>
-          </div>
-
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0d3b27] font-serif-ayur">
             Holistic Care for Your Well-being
           </h1>

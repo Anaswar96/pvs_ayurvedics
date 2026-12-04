@@ -187,6 +187,7 @@ export const initialTrustPoints: TrustPoint[] = [
 ];
 
 export const initialCategories: Category[] = [
+  { id: "cat-piles", name: "Piles, Fistula & Fissure", slug: "piles-fistula-fissure", description: "Ayurvedic care and herbal remedies for Piles, Fistula, and Fissure", image_url: "/images/products/pilesaaram.jpg", sort_order: 0, is_active: true },
   { id: "cat-1", name: "Hair Care", slug: "hair-care", description: "Herbal hair oils, tonics, and natural scalp rejuvenators", image_url: "/images/categories/hair.svg", sort_order: 1, is_active: true },
   { id: "cat-2", name: "Immunity Care", slug: "immunity-care", description: "Formulations to enhance natural body resistance and Ojas", image_url: "/images/categories/immunity.svg", sort_order: 2, is_active: true },
   { id: "cat-3", name: "Digestive Support", slug: "digestive-support", description: "Gut health, digestion, metabolism, and appetite balance", image_url: "/images/categories/digestive.svg", sort_order: 3, is_active: true },
@@ -199,6 +200,45 @@ export const initialCategories: Category[] = [
 ];
 
 export const initialProducts: Product[] = [
+  {
+    id: "prod-pilesaaram",
+    name: "Pilesaaram (പൈൽസ്സാരം)",
+    slug: "pilesaaram",
+    category_id: "cat-piles",
+    sku: "PVS-PLS-001",
+    short_description: "An Ayurvedic care for Piles, Fistula and Fissure",
+    full_description:
+      "പൈൽസ് (Piles), ഫിസ്റ്റുല (Fistula), ഫിഷർ (Fissure) തുടങ്ങിയ പ്രശ്നങ്ങൾക്ക് പാരമ്പര്യ ആയുർവേദ പരിചരണത്തിനായി പി.വി.എസ് ആയുർവേദിക്സ് ഒരുക്കിയ പ്രമുഖ ഔഷധക്കൂട്ടാണ് പൈൽസ്സാരം (Pilesaaram). ഈ ആരോഗ്യപ്രശ്നങ്ങളെക്കുറിച്ച് ശരിയായ അറിവും കൃത്യമായ വൈദ്യപരിശോധനയും വിദഗ്ധ നിർദേശവും തേടി ആശ്വാസം നേടാം.",
+    price: null,
+    mrp: null,
+    main_image: "/images/products/pilesaaram.jpg",
+    gallery_images: [
+      "/images/products/pilesaaram.jpg",
+      "/images/products/pilesaaram-herbs.jpg",
+      "/images/products/pilesaaram-macro.jpg",
+    ],
+    ingredients: [
+      "Traditional Kerala Ayurvedic Herbal Blend",
+      "Digestive & Bowel-Soothing Botanicals",
+      "Classical Plant Roots & Herbal Extracts",
+      "Prepared Without Synthetic Additives",
+    ],
+    usage_instructions:
+      "പൈൽസ്, ഫിസ്റ്റുല, ഫിഷർ തുടങ്ങിയ ബുദ്ധിമുട്ടുകൾ അവഗണിക്കാതെ കൃത്യമായ വൈദ്യപരിശോധനയും വിദഗ്ധ ഡോക്ടറുടെ നിർദേശവും തേടി കൃത്യമായ അളവിൽ ഉപയോഗിക്കുക.",
+    benefits: [
+      "ആയുർവേദ പരിചരണം (Traditional Ayurvedic Care)",
+      "Piles & Hemorrhoids Care",
+      "Anal Fistula Care",
+      "Anal Fissure Care",
+    ],
+    is_featured: true,
+    is_published: true,
+    in_stock: true,
+    sort_order: 0,
+    meta_title: "Pilesaaram (പൈൽസ്സാരം) | Piles, Fistula & Fissure Ayurvedic Care - PVS Ayurvedics",
+    meta_description:
+      "Pilesaaram by PVS Ayurvedics — specialized Ayurvedic care for Piles, Hemorrhoids, Anal Fistula, and Anal Fissure with physician consultation in Manjeri, Kerala.",
+  },
   {
     id: "prod-1",
     name: "Herbal Hair Oil",

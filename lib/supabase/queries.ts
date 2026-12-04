@@ -116,7 +116,15 @@ function getAllCombinedProducts(dbProducts: Product[]): Product[] {
       merged.unshift(lp);
     }
   }
-  return merged;
+
+  const allCats = getAllCombinedCategories([]);
+  return merged.map((prod) => {
+    if (!prod.category && prod.category_id) {
+      const cat = allCats.find((c) => c.id === prod.category_id);
+      if (cat) return { ...prod, category: cat };
+    }
+    return prod;
+  });
 }
 
 const LOCAL_SECTIONS_FILE = path.join(process.cwd(), "lib", ".local-sections.json");

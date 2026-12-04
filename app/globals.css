@@ -143,6 +143,38 @@
   animation: pulse-subtle 3s infinite ease-in-out;
 }
 
+/* Smooth horizontal auto-scroll marquee for Services showcase */
+@keyframes pvs-services-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.pvs-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: pvs-services-marquee 42s linear infinite;
+}
+
+.pvs-marquee-wrapper:hover .pvs-marquee-track,
+.pvs-marquee-wrapper:focus-within .pvs-marquee-track,
+.pvs-marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pvs-marquee-wrapper {
+    overflow-x: auto;
+  }
+  .pvs-marquee-track {
+    animation: none;
+  }
+}
+
 /* Hide scrollbars on horizontal touch scrollers */
 .scrollbar-none {
   -ms-overflow-style: none;
