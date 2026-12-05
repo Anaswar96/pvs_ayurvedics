@@ -8,6 +8,7 @@ import { Menu, X, Search, ArrowUpRight } from "lucide-react";
 import Logo from "./Logo";
 import { SiteSettings, NavigationItem } from "@/lib/types";
 import { getWhatsAppLink } from "@/lib/utils";
+import { matchesProductSearch } from "@/lib/search-keywords";
 
 interface SearchProductItem {
   id: string;
@@ -16,6 +17,9 @@ interface SearchProductItem {
   short_description: string;
   main_image: string;
   categoryName: string | null;
+  benefits?: string[];
+  ingredients?: string[];
+  symptoms?: string[];
 }
 
 interface HeaderProps {
@@ -76,15 +80,10 @@ export default function Header({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [searchOpen]);
 
-  const trimmedQuery = searchQuery.trim().toLowerCase();
+  const trimmedQuery = searchQuery.trim();
   const matchedProducts = trimmedQuery
     ? searchProducts
-        .filter(
-          (p) =>
-            p.name.toLowerCase().includes(trimmedQuery) ||
-            (p.categoryName && p.categoryName.toLowerCase().includes(trimmedQuery)) ||
-            p.short_description.toLowerCase().includes(trimmedQuery)
-        )
+        .filter((p) => matchesProductSearch(p, trimmedQuery))
         .slice(0, 5)
     : [];
 
@@ -237,7 +236,7 @@ export default function Header({
                   <Search className="w-4 h-4 text-stone-400 flex-shrink-0" />
                   <input
                     type="text"
-                    placeholder="Search formulations..."
+                    placeholder="Search remedies or symptoms..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full px-3 py-1.5 text-base sm:text-sm bg-transparent text-[#0d3b27] placeholder:text-stone-400 focus:outline-none"
@@ -275,7 +274,7 @@ export default function Header({
                         >
                           <div className="relative w-9 h-9 rounded-lg bg-[#fcfbf7] border border-stone-100 flex-shrink-0 overflow-hidden">
                             <Image
-                              src={prod.main_image || "/images/products/herbal-hair-oil.svg"}
+                              src={prod.main_image || "/images/products/herbal-hair-oil.jpg"}
                               alt={prod.name}
                               fill
                               className="object-contain p-1"
@@ -364,7 +363,7 @@ export default function Header({
               <form onSubmit={handleSearchSubmit} className="relative flex items-center">
                 <input
                   type="text"
-                  placeholder="Search herbal formulations..."
+                  placeholder="Search remedies or symptoms..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-4 pr-12 py-3 text-base sm:text-sm bg-white/10 border border-white/20 rounded-full text-white placeholder:text-white/50 focus:outline-none focus:border-white/50"

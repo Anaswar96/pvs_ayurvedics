@@ -127,20 +127,36 @@
   text-transform: uppercase;
 }
 
-/* Pulse animation for floating WhatsApp */
+/* Refined emerald & brushed-gold animations for floating WhatsApp */
 @keyframes pulse-subtle {
   0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.4);
+    box-shadow: 0 12px 30px -8px rgba(7, 34, 19, 0.55), 0 0 0 0 rgba(223, 186, 115, 0.35);
   }
-  50% {
-    transform: scale(1.06);
-    box-shadow: 0 15px 35px -5px rgba(37, 211, 102, 0.6);
+  55% {
+    box-shadow: 0 16px 36px -8px rgba(7, 34, 19, 0.72), 0 0 0 7px rgba(223, 186, 115, 0);
   }
 }
 
 .animate-pulse-subtle {
-  animation: pulse-subtle 3s infinite ease-in-out;
+  animation: pulse-subtle 3.4s infinite ease-out;
+}
+
+@keyframes pvs-wa-shimmer {
+  0%, 55% {
+    transform: translateX(-140%) skewX(-20deg);
+    opacity: 0;
+  }
+  65% {
+    opacity: 1;
+  }
+  90%, 100% {
+    transform: translateX(260%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.animate-wa-shimmer {
+  animation: pvs-wa-shimmer 5.5s infinite ease-in-out;
 }
 
 /* Smooth horizontal auto-scroll marquee for Services showcase */
@@ -170,7 +186,9 @@
   .pvs-marquee-wrapper {
     overflow-x: auto;
   }
-  .pvs-marquee-track {
+  .pvs-marquee-track,
+  .animate-pulse-subtle,
+  .animate-wa-shimmer {
     animation: none;
   }
 }

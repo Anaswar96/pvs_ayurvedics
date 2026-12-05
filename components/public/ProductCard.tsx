@@ -38,7 +38,7 @@ export default function ProductCard({
           <Link href={`/products/${product.slug}`} className="block relative">
             <div className="relative w-full aspect-[11/10] rounded-xl overflow-hidden bg-[#fcfbf7] mb-2.5 sm:mb-4 border border-[#dfba73]/30 shadow-[0_8px_20px_-8px_rgba(0,0,0,0.4)] flex items-center justify-center">
               <Image
-                src={product.main_image || "/images/products/herbal-hair-oil.svg"}
+                src={product.main_image || "/images/products/herbal-hair-oil.jpg"}
                 alt={product.name}
                 fill
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"

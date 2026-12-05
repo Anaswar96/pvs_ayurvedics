@@ -165,15 +165,15 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-sm font-bold shadow-md transition-all duration-200"
+                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-full bg-[#0d3b27] hover:bg-[#165b33] text-white text-sm font-bold shadow-md transition-all duration-200"
                 >
-                  <MessageCircle className="w-5 h-5 fill-white" />
+                  <MessageCircle className="w-5 h-5 text-[#dfba73]" />
                   <span>Enquire / Order on WhatsApp</span>
                 </a>
 
                 <a
                   href="#book-consultation"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#0d3b27] hover:bg-[#165b33] text-white text-sm font-semibold transition-all duration-200"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full border border-[#0d3b27]/25 bg-white hover:bg-[#edf3ee] text-[#0d3b27] text-sm font-semibold transition-all duration-200"
                 >
                   <Calendar className="w-4 h-4" />
                   <span>Consult Physician</span>
@@ -287,7 +287,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-6">
               {relatedProducts.map((p) => (
                 <ProductCard
                   key={p.id}

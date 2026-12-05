@@ -26,6 +26,7 @@ import {
   initialNavigationItems,
   initialEnquiries,
 } from "../initial-data";
+import { getProductSymptomKeywords, matchesProductSearch } from "../search-keywords";
 
 import fs from "fs";
 import path from "path";
@@ -101,6 +102,43 @@ export function deleteProductFromLocalStore(idOrSlug: string) {
   persistProducts(persisted);
 }
 
+const LEGACY_PRODUCT_IMAGE_MAP: Record<string, string> = {
+  "/images/products/herbal-hair-oil.svg": "/images/products/herbal-hair-oil.jpg",
+  "/images/products/immunity-care.svg": "/images/products/immunity-care.jpg",
+  "/images/products/digestive-support.svg": "/images/products/digestive-support.jpg",
+  "/images/products/skin-care-cream.svg": "/images/products/skin-care-cream.jpg",
+  "/images/products/respiratory-care.svg": "/images/products/respiratory-care.jpg",
+  "/images/products/pain-relief-oil.svg": "/images/products/pain-relief-oil.jpg",
+  "/images/products/detox-drink.svg": "/images/products/detox-herbal-drink.jpg",
+  "/images/products/womens-wellness.svg": "/images/products/womens-wellness.jpg",
+  "/images/products/joint-care.svg": "/images/products/joint-care.jpg",
+  "/images/products/kids-care.svg": "/images/products/kids-care.jpg",
+};
+
+function resolveProductImage(url: string): string {
+  return LEGACY_PRODUCT_IMAGE_MAP[url] || url;
+}
+
+function normalizeProductDefaults(prod: Product, allCats: Category[]): Product {
+  const category =
+    !prod.category && prod.category_id
+      ? allCats.find((c) => c.id === prod.category_id) || prod.category
+      : prod.category;
+  const main_image = prod.main_image
+    ? resolveProductImage(prod.main_image)
+    : "/images/products/herbal-hair-oil.jpg";
+  const gallery_images = Array.isArray(prod.gallery_images)
+    ? prod.gallery_images.map(resolveProductImage)
+    : [main_image];
+
+  return {
+    ...prod,
+    category,
+    main_image,
+    gallery_images,
+  };
+}
+
 function getAllCombinedProducts(dbProducts: Product[]): Product[] {
   const merged = [...dbProducts];
   const diskProducts = getPersistedProducts();
@@ -118,13 +156,7 @@ function getAllCombinedProducts(dbProducts: Product[]): Product[] {
   }
 
   const allCats = getAllCombinedCategories([]);
-  return merged.map((prod) => {
-    if (!prod.category && prod.category_id) {
-      const cat = allCats.find((c) => c.id === prod.category_id);
-      if (cat) return { ...prod, category: cat };
-    }
-    return prod;
-  });
+  return merged.map((prod) => normalizeProductDefaults(prod, allCats));
 }
 
 const LOCAL_SECTIONS_FILE = path.join(process.cwd(), "lib", ".local-sections.json");
@@ -726,10 +758,6 @@ export async function getProducts(options?: {
       query = query.eq("is_featured", true);
     }
 
-    if (options?.search) {
-      query = query.ilike("name", `%${options.search}%`);
-    }
-
     const { data, error } = await query;
     if (!error && data) {
       dbProducts = data as Product[];
@@ -752,12 +780,21 @@ export async function getProducts(options?: {
     );
   }
   if (options?.search) {
-    const s = options.search.toLowerCase();
-    products = products.filter(
-      (p) =>
-        p.name.toLowerCase().includes(s) ||
-        (p.short_description && p.short_description.toLowerCase().includes(s)) ||
-        (Array.isArray(p.ingredients) && p.ingredients.some((ing) => ing.toLowerCase().includes(s)))
+    const queryText = options.search;
+    products = products.filter((p) =>
+      matchesProductSearch(
+        {
+          name: p.name,
+          slug: p.slug,
+          short_description: p.short_description,
+          full_description: p.full_description,
+          categoryName: p.category?.name,
+          benefits: p.benefits,
+          ingredients: p.ingredients,
+          symptoms: getProductSymptomKeywords(p),
+        },
+        queryText
+      )
     );
   }
   return products.sort((a, b) => a.sort_order - b.sort_order);
@@ -792,7 +829,7 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
       .limit(1)
       .single();
     if (!error && data) {
-      return data as Product;
+      return normalizeProductDefaults(data as Product, getAllCombinedCategories([]));
     }
   } catch {
     // Fallback gracefully

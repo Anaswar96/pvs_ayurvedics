@@ -3,6 +3,7 @@ import Header from "@/components/public/Header";
 import Footer from "@/components/public/Footer";
 import FloatingWhatsApp from "@/components/public/FloatingWhatsApp";
 import { getSiteSettings, getNavigationItems, getProducts } from "@/lib/supabase/queries";
+import { getProductSymptomKeywords } from "@/lib/search-keywords";
 
 export default async function PublicLayout({
   children,
@@ -22,6 +23,9 @@ export default async function PublicLayout({
     short_description: p.short_description,
     main_image: p.main_image,
     categoryName: p.category?.name || null,
+    benefits: p.benefits || [],
+    ingredients: p.ingredients || [],
+    symptoms: getProductSymptomKeywords(p),
   }));
 
   return (
