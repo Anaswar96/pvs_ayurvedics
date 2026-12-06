@@ -7,6 +7,7 @@ import KeralaHeritage from "@/components/public/KeralaHeritage";
 import CtaBanner from "@/components/public/CtaBanner";
 import EnquirySection from "@/components/public/EnquirySection";
 import LocationSection from "@/components/public/LocationSection";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   getSiteSettings,
   getWebsiteSections,
@@ -15,6 +16,21 @@ import {
   getProducts,
   getServices,
 } from "@/lib/supabase/queries";
+
+export const metadata = buildPageMetadata({
+  title: "PVS Ayurvedics | Ayurvedic Clinic & Pilesaaram Care — Manjeri, Kerala",
+  description:
+    "Authentic Kerala Ayurvedic clinic and herbal formulations in Manjeri, Malappuram. Chat with our Ayurvedic doctor directly and explore Pilesaaram (പൈൽസ്സാരം) for Piles, Fistula & Fissure care.",
+  path: "/",
+  keywords: [
+    "PVS Ayurvedics Manjeri",
+    "Pilesaaram",
+    "പൈൽസ്സാരം",
+    "Piles Ayurvedic treatment Manjeri",
+    "Fistula Fissure Ayurveda Kerala",
+    "Ayurvedic clinic Malappuram",
+  ],
+});
 
 export const revalidate = 60; // ISR revalidation every 60 seconds
 

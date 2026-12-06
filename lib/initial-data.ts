@@ -746,7 +746,8 @@ export const initialNavigationItems: NavigationItem[] = [
   { id: "nav-2", label: "About Us", path: "/about", sort_order: 2, is_active: true },
   { id: "nav-3", label: "Products", path: "/products", sort_order: 3, is_active: true },
   { id: "nav-4", label: "Services", path: "/services", sort_order: 4, is_active: true },
-  { id: "nav-5", label: "Contact", path: "/contact", sort_order: 5, is_active: true },
+  { id: "nav-5", label: "Blog", path: "/blog", sort_order: 5, is_active: true },
+  { id: "nav-6", label: "Contact", path: "/contact", sort_order: 6, is_active: true },
 ];
 
 export const initialEnquiries: Enquiry[] = [

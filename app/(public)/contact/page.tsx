@@ -1,16 +1,23 @@
 import React from "react";
 import { getSiteSettings, getProducts, getServices } from "@/lib/supabase/queries";
+import { buildBreadcrumbJsonLd, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
 import { getWhatsAppLink } from "@/lib/utils";
 import PageHeroBand from "@/components/public/PageHeroBand";
 import EnquirySection from "@/components/public/EnquirySection";
 import LocationSection from "@/components/public/LocationSection";
 import { Phone, Mail, Clock, MessageCircle, MapPin, ArrowUpRight } from "lucide-react";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Contact Us & Clinic Location | PVS Ayurvedics Manjeri",
   description:
-    "Get in touch with PVS Ayurvedics in Manjeri, Malappuram, Kerala. Phone: +91 9061-853-542. Schedule your clinic consultation or order herbal remedies.",
-};
+    "Visit PVS Ayurvedics at Court Road, Manjeri, Malappuram, Kerala. Phone: +91 9061-853-542. Schedule your Ayurvedic consultation or connect via WhatsApp.",
+  path: "/contact",
+  keywords: [
+    "PVS Ayurvedics Court Road Manjeri",
+    "Ayurvedic clinic Manjeri phone",
+    "PVS Ayurvedics location Malappuram",
+  ],
+});
 
 export default async function ContactPage() {
   const [settings, products, services] = await Promise.all([
@@ -28,8 +35,17 @@ export default async function ContactPage() {
   const clinicAddress = settings.address || "Court Road, Manjeri, Malappuram District, Kerala 676121";
   const workingHours = settings.working_hours || "Mon - Sat: 9:00 AM - 7:00 PM";
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Contact Us", path: "/contact" },
+  ]);
+
   return (
     <div className="bg-[#fcfbf7] min-h-screen overflow-x-clip">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      />
       <PageHeroBand
         eyebrow="Manjeri Clinic & Dispensary · Kerala"
         title="We're Here to Guide Your Health"

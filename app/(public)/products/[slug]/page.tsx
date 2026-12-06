@@ -18,8 +18,21 @@ import {
   CheckCircle2,
   Calendar,
   Sparkles,
+  HelpCircle,
+  ChevronDown,
+  BookOpen,
+  ArrowRight,
 } from "lucide-react";
 import type { Metadata } from "next";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildProductJsonLd,
+  PILESAARAM_FAQS,
+  serializeJsonLd,
+} from "@/lib/seo";
+import { getProductSymptomKeywords } from "@/lib/search-keywords";
+import { getBlogPostsForProduct } from "@/lib/blog-data";
 
 interface ProductPageProps {
   params: Promise<{
@@ -37,12 +50,33 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     };
   }
 
+  const canonicalPath = `/products/${product.slug}`;
+  const title = product.meta_title || `${product.name} | PVS Ayurvedics Manjeri Kerala`;
+  const description = product.meta_description || product.short_description;
+  const keywords = Array.from(
+    new Set([
+      product.name,
+      product.category?.name || "Ayurvedic Formulation",
+      "PVS Ayurvedics Manjeri",
+      "Kerala Ayurveda",
+      ...getProductSymptomKeywords(product),
+    ])
+  );
+
   return {
-    title: product.meta_title || `${product.name} | PVS Ayurvedics Manjeri Kerala`,
-    description: product.meta_description || product.short_description,
+    title,
+    description,
+    keywords,
+    alternates: {
+      canonical: canonicalPath,
+    },
     openGraph: {
-      title: product.name,
-      description: product.short_description,
+      title,
+      description,
+      url: canonicalPath,
+      siteName: "PVS Ayurvedics",
+      locale: "en_IN",
+      type: "website",
       images: [
         {
           url: product.main_image,
@@ -51,6 +85,12 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
           alt: product.name,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [product.main_image],
     },
   };
 }
@@ -88,8 +128,35 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     ? product.gallery_images
     : [product.main_image];
 
+  const isPilesaaram = product.slug === "pilesaaram";
+  const relatedGuides = getBlogPostsForProduct(product.slug);
+  const productJsonLd = buildProductJsonLd(product);
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products" },
+    ...(product.category
+      ? [{ name: product.category.name, path: `/products?category=${product.category.slug}` }]
+      : []),
+    { name: product.name, path: `/products/${product.slug}` },
+  ]);
+  const faqJsonLd = isPilesaaram ? buildFaqJsonLd(PILESAARAM_FAQS) : null;
+
   return (
     <div className="py-8 sm:py-10 lg:py-16 bg-ayur-cream min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(productJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
+        />
+      )}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Breadcrumb */}
@@ -253,6 +320,93 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           )}
 
         </div>
+
+        {/* Confidential Care & Frequently Asked Questions (Pilesaaram Flagship) */}
+        {isPilesaaram && (
+          <section className="mb-12 sm:mb-16 rounded-3xl bg-white border border-[#0d3b27]/12 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-2xl space-y-2">
+              <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] uppercase text-emerald-800">
+                <HelpCircle className="w-4 h-4 text-[#0d3b27]" />
+                <span>Confidential Care &amp; Common Questions</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-normal font-serif-ayur text-[#0d3b27] leading-snug">
+                Frequently Asked Questions about Pilesaaram
+              </h2>
+              <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                Clear, private answers regarding Ayurvedic support for Piles, Fistula &amp; Fissure at our Manjeri clinic.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {PILESAARAM_FAQS.map((faq) => (
+                <details
+                  key={faq.question}
+                  className="group rounded-2xl bg-[#fcfbf7] border border-[#0d3b27]/10 p-5 open:border-[#0d3b27]/30 open:bg-white transition-all"
+                >
+                  <summary className="flex items-start justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-[#0d3b27] leading-snug">
+                    <span>{faq.question}</span>
+                    <ChevronDown className="w-4 h-4 text-[#b38f4d] flex-shrink-0 mt-0.5 transition-transform group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-3 pt-3 border-t border-[#0d3b27]/10 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Related Educational Health Guides (Topic Cluster Internal Links) */}
+        {relatedGuides.length > 0 && (
+          <section className="mb-12 sm:mb-16 space-y-5">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <span className="text-[11px] font-bold tracking-[0.16em] text-emerald-800 uppercase block mb-1">
+                  Ayurvedic Health Guides
+                </span>
+                <h2 className="text-2xl font-normal font-serif-ayur text-[#0d3b27]">
+                  Learn More About Care &amp; Diet
+                </h2>
+              </div>
+              <Link
+                href="/blog"
+                className="text-xs font-bold text-[#0d3b27] hover:underline inline-flex items-center gap-1"
+              >
+                <span>Visit Health Journal</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+              {relatedGuides.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  href={`/blog/${guide.slug}`}
+                  className="group rounded-2xl bg-white border border-[#0d3b27]/12 hover:border-[#0d3b27]/35 p-5 sm:p-6 shadow-xs transition-all flex flex-col justify-between space-y-3"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                      <span className="inline-flex items-center gap-1.5">
+                        <BookOpen className="w-3.5 h-3.5" />
+                        <span>{guide.category}</span>
+                      </span>
+                      <span className="text-stone-400 font-normal normal-case">{guide.readTime}</span>
+                    </div>
+                    <h3 className="text-base sm:text-lg font-medium font-serif-ayur text-[#0d3b27] group-hover:text-[#165b33] transition-colors leading-snug">
+                      {guide.title}
+                    </h3>
+                    <p className="text-xs text-emerald-800 malayalam-text">{guide.malayalamSubtitle}</p>
+                    <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed">{guide.excerpt}</p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0d3b27]">
+                    <span>Read Guide</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* In-page Consultation Booking */}
         <div id="book-consultation" className="mb-16">

@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import PageHeroBand from "@/components/public/PageHeroBand";
 import { getServices, getSiteSettings } from "@/lib/supabase/queries";
+import { buildBreadcrumbJsonLd, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
 import { getWhatsAppLink } from "@/lib/utils";
 import {
   Stethoscope,
@@ -18,11 +19,18 @@ import {
   Leaf,
 } from "lucide-react";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Holistic Ayurvedic Services & Doctor Chat | PVS Ayurvedics Manjeri",
   description:
-    "Explore our Ayurvedic wellness services in Manjeri, Kerala. Chat directly with our Ayurvedic doctor on WhatsApp before your consultation.",
-};
+    "Explore our Ayurvedic wellness services in Manjeri, Kerala. Chat directly with our Ayurvedic doctor on WhatsApp regarding consultation, Piles/Fistula/Fissure care, and therapies.",
+  path: "/services",
+  keywords: [
+    "Ayurvedic services Manjeri",
+    "Ayurvedic consultation Malappuram",
+    "WhatsApp Ayurvedic doctor Kerala",
+    "PVS Ayurvedics therapy",
+  ],
+});
 
 export default async function ServicesPage() {
   const [services, settings] = await Promise.all([
@@ -51,8 +59,17 @@ export default async function ServicesPage() {
   const clinicPhone = settings.phone || "+91 9061-853-542";
   const clinicTelHref = `tel:${clinicPhone.replace(/[^\d+]/g, "")}`;
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+  ]);
+
   return (
     <div className="bg-[#fcfbf7] min-h-screen overflow-x-clip">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      />
       {/* Editorial Forest-Emerald Hero Band */}
       <PageHeroBand
         eyebrow="Clinical Care & Therapies · Manjeri"

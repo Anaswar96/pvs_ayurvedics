@@ -4,6 +4,7 @@ import Footer from "@/components/public/Footer";
 import FloatingWhatsApp from "@/components/public/FloatingWhatsApp";
 import { getSiteSettings, getNavigationItems, getProducts } from "@/lib/supabase/queries";
 import { getProductSymptomKeywords } from "@/lib/search-keywords";
+import { buildMedicalClinicJsonLd, serializeJsonLd } from "@/lib/seo";
 
 export default async function PublicLayout({
   children,
@@ -28,8 +29,14 @@ export default async function PublicLayout({
     symptoms: getProductSymptomKeywords(p),
   }));
 
+  const clinicJsonLd = buildMedicalClinicJsonLd(settings);
+
   return (
     <div id="top" className="flex flex-col min-h-screen w-full overflow-x-clip bg-ayur-cream">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(clinicJsonLd) }}
+      />
       {/* Main Header & Navbar */}
       <Header
         settings={settings}

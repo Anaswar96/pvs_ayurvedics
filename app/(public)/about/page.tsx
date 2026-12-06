@@ -2,12 +2,24 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Leaf, Award, Users, Trees, ShieldCheck, HeartHandshake, MapPin, ArrowRight } from "lucide-react";
+import { buildBreadcrumbJsonLd, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "ഞങ്ങളെക്കുറിച്ച് & പാരമ്പര്യം | പി.വി.എസ് ആയുർവേദിക്സ് മഞ്ചേരി",
   description:
     "മലപ്പുറം മഞ്ചേരിയിലെ പി.വി.എസ് ആയുർവേദിക്സിനെക്കുറിച്ച് അറിയുക. തനത് കേരളീയ ആയുർവേദ പാരമ്പര്യത്തിലും ശുദ്ധമായ ഔഷധക്കൂട്ടുകളിലും അധിഷ്ഠിതമായ സമഗ്ര ആരോഗ്യ പരിചരണം.",
-};
+  path: "/about",
+  image: "/images/about-doctor.jpg",
+  imageAlt: "പി.വി.എസ് ആയുർവേദിക്സ് മഞ്ചേരി ചികിത്സാ പരിചരണം",
+  locale: "ml_IN",
+  keywords: [
+    "പി.വി.എസ് ആയുർവേദിക്സ് മഞ്ചേരി",
+    "PVS Ayurvedics Manjeri",
+    "ആയുർവേദ ക്ലിനിക്ക് മലപ്പുറം",
+    "പൈൽസ് ആയുർവേദ ചികിത്സ",
+    "പൈൽസ്സാരം",
+  ],
+});
 
 export default function AboutPage() {
   const coreValues = [
@@ -33,8 +45,17 @@ export default function AboutPage() {
     },
   ];
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "About Us", path: "/about" },
+  ]);
+
   return (
     <div className="py-8 sm:py-10 lg:py-16 bg-ayur-cream min-h-screen malayalam-text">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      />
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-16">
         
         {/* Header & Title */}

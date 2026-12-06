@@ -54,6 +54,7 @@ export default function Footer({ settings }: FooterProps) {
     { label: "About Us", href: "/about" },
     { label: "Products", href: "/products" },
     { label: "Services", href: "/services" },
+    { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/contact" },
   ];
 

@@ -94,7 +94,8 @@ export default function Header({
         { id: "2", label: "About Us", path: "/about", sort_order: 2, is_active: true },
         { id: "3", label: "Products", path: "/products", sort_order: 3, is_active: true },
         { id: "4", label: "Services", path: "/services", sort_order: 4, is_active: true },
-        { id: "5", label: "Contact", path: "/contact", sort_order: 5, is_active: true },
+        { id: "5", label: "Blog", path: "/blog", sort_order: 5, is_active: true },
+        { id: "6", label: "Contact", path: "/contact", sort_order: 6, is_active: true },
       ];
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -142,7 +143,7 @@ export default function Header({
             </div>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-8">
+            <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
               {navLinks.map((item) => {
                 const isActive =
                   pathname === item.path || (item.path !== "/" && pathname.startsWith(item.path));

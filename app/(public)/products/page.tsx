@@ -4,6 +4,7 @@ import Image from "next/image";
 import ProductCard from "@/components/public/ProductCard";
 import PageHeroBand from "@/components/public/PageHeroBand";
 import { getProducts, getCategories, getSiteSettings } from "@/lib/supabase/queries";
+import { buildBreadcrumbJsonLd, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
 import { getWhatsAppLink } from "@/lib/utils";
 import { Search, Filter, MessageCircle, ArrowRight, ArrowUpRight, Leaf } from "lucide-react";
 
@@ -15,11 +16,30 @@ interface ProductsPageProps {
   }>;
 }
 
-export const metadata = {
-  title: "Products Catalogue | PVS Ayurvedics - Natural Kerala Formulations",
-  description:
-    "Explore our complete range of authentic Ayurvedic oils, herbal capsules, digestive tonics, and natural skincare crafted in Manjeri, Kerala.",
-};
+export async function generateMetadata({ searchParams }: ProductsPageProps) {
+  const { category = "all" } = await searchParams;
+  const categories = await getCategories();
+  const activeCat = category !== "all" ? categories.find((c) => c.slug === category) : null;
+
+  return buildPageMetadata({
+    title: activeCat
+      ? `${activeCat.name} | PVS Ayurvedics Formulations`
+      : "Ayurvedic Products & Pilesaaram Catalogue | PVS Ayurvedics Manjeri",
+    description:
+      activeCat?.description ||
+      "Explore authentic Kerala Ayurvedic formulations including Pilesaaram (പൈൽസ്സാരം) for Piles, Fistula & Fissure alongside hair, joint, immunity, and digestive care.",
+    path: activeCat ? `/products?category=${activeCat.slug}` : "/products",
+    image: activeCat?.image_url && !activeCat.image_url.endsWith(".svg") ? activeCat.image_url : "/images/products/pilesaaram.jpg",
+    imageAlt: activeCat ? activeCat.name : "Pilesaaram & Ayurvedic Formulations — PVS Ayurvedics",
+    keywords: [
+      "Pilesaaram",
+      "പൈൽസ്സാരം",
+      "PVS Ayurvedics products",
+      "Ayurvedic medicine for Piles Fistula Fissure",
+      "Kerala Ayurvedic formulations Manjeri",
+    ],
+  });
+}
 
 export default async function ProductsPage({ searchParams }: ProductsPageProps) {
   const { category = "all", search = "", sort = "default" } = await searchParams;
@@ -50,8 +70,18 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
     "Hello Doctor, I would like guidance on selecting the right Ayurvedic formulation."
   );
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products" },
+    ...(currentCategory ? [{ name: currentCategory.name, path: `/products?category=${currentCategory.slug}` }] : []),
+  ]);
+
   return (
     <div className="bg-[#fcfbf7] min-h-screen overflow-x-clip">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      />
       <PageHeroBand
         eyebrow="Authentic Kerala Formulations · Manjeri"
         title={currentCategory ? currentCategory.name : "Pure Ayurvedic Formulations"}

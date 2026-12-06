@@ -1005,6 +1005,28 @@ export async function getNavigationItems(): Promise<NavigationItem[]> {
   const isNotOurApproach = (item: NavigationItem) =>
     item.path !== "/about#approach" && item.label.trim().toLowerCase() !== "our approach";
 
+  const ensureBlogNavItem = (items: NavigationItem[]): NavigationItem[] => {
+    const filtered = items.filter(isNotOurApproach);
+    if (filtered.some((item) => item.path === "/blog")) {
+      return filtered;
+    }
+
+    const blogItem: NavigationItem = {
+      id: "nav-blog",
+      label: "Blog",
+      path: "/blog",
+      sort_order: 5,
+      is_active: true,
+    };
+    const contactIdx = filtered.findIndex((item) => item.path === "/contact");
+    if (contactIdx >= 0) {
+      const next = [...filtered];
+      next.splice(contactIdx, 0, blogItem);
+      return next;
+    }
+    return [...filtered, blogItem];
+  };
+
   try {
     const supabase = await createServerSupabaseClient();
     const { data, error } = await supabase
@@ -1013,14 +1035,16 @@ export async function getNavigationItems(): Promise<NavigationItem[]> {
       .eq("is_active", true)
       .order("sort_order", { ascending: true });
     if (!error && data && data.length > 0) {
-      return (data as NavigationItem[]).filter(isNotOurApproach);
+      return ensureBlogNavItem(data as NavigationItem[]);
     }
   } catch {
     // Fallback gracefully
   }
-  return localStore.navigationItems
-    .filter((n) => n.is_active && isNotOurApproach(n))
-    .sort((a, b) => a.sort_order - b.sort_order);
+  return ensureBlogNavItem(
+    localStore.navigationItems
+      .filter((n) => n.is_active)
+      .sort((a, b) => a.sort_order - b.sort_order)
+  );
 }
 
 export async function getEnquiries(options?: {

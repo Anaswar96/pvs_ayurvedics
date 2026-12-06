@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Playfair_Display, Anek_Malayalam } from "next/font/google";
+import { getSiteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -28,27 +29,52 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "PVS Ayurvedics | Pure Ayurvedic Care & Herbal Products Manjeri Kerala",
+  metadataBase: new URL(getSiteUrl()),
+  title: {
+    default: "PVS Ayurvedics | Ayurvedic Clinic & Pilesaaram Care — Manjeri, Kerala",
+    template: "%s",
+  },
   description:
-    "Discover authentic Kerala Ayurvedic consultations, personalized treatments, and pure herbal formulations in Manjeri, Malappuram, Kerala.",
+    "Authentic Kerala Ayurvedic consultations and classical formulations in Manjeri, Malappuram. Featuring Pilesaaram (പൈൽസ്സാരം) for Piles, Fistula & Fissure care alongside holistic herbal wellness.",
   keywords: [
     "PVS Ayurvedics",
+    "Pilesaaram",
+    "പൈൽസ്സാരം",
+    "Piles Ayurvedic medicine Kerala",
+    "Fistula Ayurvedic care Manjeri",
+    "Fissure Ayurvedic treatment Malappuram",
+    "പൈൽസ് ആയുർവേദ ചികിത്സ",
+    "മൂലക്കുരു ആയുർവേദ മരുന്ന്",
     "Ayurvedic clinic Manjeri",
     "Ayurvedic products Malappuram",
     "Kerala Ayurveda",
     "Herbal Hair Oil",
-    "Ayurvedic consultation",
-    "Panchakarma Kerala",
   ],
   authors: [{ name: "PVS Ayurvedics" }],
+  creator: "PVS Ayurvedics",
+  publisher: "PVS Ayurvedics",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   icons: {
     icon: "/favicon.ico",
     apple: "/images/logo.png",
   },
   openGraph: {
-    title: "PVS Ayurvedics | Traditional Care • Modern Wellbeing",
-    description: "Pure. Natural. Everyday Wellness. Bringing the wisdom of Ayurveda to your everyday life in Manjeri, Kerala.",
-    url: "https://pvsayurvedics.com",
+    title: "PVS Ayurvedics | Ayurvedic Clinic & Pilesaaram Care — Manjeri, Kerala",
+    description:
+      "Pure Kerala Ayurvedic consultations, personalized physician care, and herbal formulations including Pilesaaram in Manjeri, Malappuram.",
+    url: "/",
     siteName: "PVS Ayurvedics",
     images: [
       {
@@ -60,6 +86,13 @@ export const metadata: Metadata = {
     ],
     locale: "en_IN",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "PVS Ayurvedics | Ayurvedic Clinic & Pilesaaram Care — Manjeri",
+    description:
+      "Authentic Kerala Ayurvedic care and formulations including Pilesaaram for Piles, Fistula & Fissure in Manjeri, Malappuram.",
+    images: ["/images/hero-banner-premium.jpg"],
   },
 };
 
