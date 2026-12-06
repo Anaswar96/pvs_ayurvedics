@@ -32,7 +32,7 @@ INSERT INTO public.site_settings (
   'ആരോഗ്യത്തിന് ആയുർവേദത്തിന്റെ കരുതൽ',
   'ആരോഗ്യത്തിന് ആയുർവേദത്തിന്റെ കരുതൽ - Traditional care for a healthier tomorrow',
   '+91 9061-853-542',
-  '+919061853542',
+  '+919496833542',
   'info@pvsayurvedics.com',
   'Court Road, Manjeri, Malappuram District, Kerala 676121, India',
   'Manjeri',
@@ -74,8 +74,8 @@ INSERT INTO public.website_sections (
   'Explore Our Products',
   '/products',
   'Chat on WhatsApp',
-  'https://wa.me/919061853542?text=Hello%20PVS%20Ayurvedics,%20I%20would%20like%20to%20know%20more%20about%20your%20Ayurvedic%20products%20and%20consultation.',
-  '/images/hero-ayurvedic.png',
+  'https://wa.me/919496833542?text=Hello%20PVS%20Ayurvedics,%20I%20would%20like%20to%20know%20more%20about%20your%20Ayurvedic%20products%20and%20consultation.',
+  '/images/hero-banner-premium.jpg',
   true,
   1
 ),
@@ -144,7 +144,7 @@ INSERT INTO public.website_sections (
   'Book a Consultation',
   '/enquiry',
   'Chat on WhatsApp',
-  'https://wa.me/919061853542?text=Hello%20PVS%20Ayurvedics,%20I%20want%20to%20book%20an%20Ayurvedic%20consultation.',
+  'https://wa.me/919496833542?text=Hello%20PVS%20Ayurvedics,%20I%20want%20to%20book%20an%20Ayurvedic%20consultation.',
   '/images/journey-banner.png',
   true,
   6
@@ -536,5 +536,4 @@ INSERT INTO public.navigation_items (label, path, sort_order, is_active) VALUES
 ('About Us', '/about', 2, true),
 ('Products', '/products', 3, true),
 ('Services', '/services', 4, true),
-('Our Approach', '/about#approach', 5, true),
-('Contact', '/contact', 6, true);
+('Contact', '/contact', 5, true);

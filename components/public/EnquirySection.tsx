@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, AlertCircle, Loader2, MessageSquare } from "lucide-react";
 import { Product, Service } from "@/lib/types";
 
 interface EnquirySectionProps {
@@ -69,16 +69,16 @@ export default function EnquirySection({
   };
 
   return (
-    <div className={`ayur-card p-6 sm:p-8 bg-white ${isStandalonePage ? "shadow-xl border-emerald-900/10" : ""}`}>
-      <div className="mb-6">
-        <span className="text-[10px] font-bold tracking-widest text-emerald-800 uppercase block mb-1">
-          Consultation &amp; Orders
-        </span>
-        <h3 className="text-xl sm:text-2xl font-bold font-serif-ayur text-[#0d3b27]">
-          Send Us an Enquiry
-        </h3>
-        <p className="text-xs text-stone-500 mt-1">
-          We&apos;ll get back to you soon.
+    <div className={`rounded-2xl border border-[#0d3b27]/15 p-5 sm:p-8 bg-white text-stone-800 ${isStandalonePage ? "shadow-xl" : "shadow-lg"}`}>
+      <div className="mb-6 pb-4 border-b border-stone-100">
+        <div className="flex items-center gap-2.5 text-[#0d3b27] mb-1">
+          <MessageSquare className="w-5 h-5 text-emerald-800" strokeWidth={1.75} />
+          <h3 className="text-xl sm:text-2xl font-normal font-serif-ayur">
+            A conversation starts here.
+          </h3>
+        </div>
+        <p className="text-xs text-stone-500">
+          Fields marked * are required. We&apos;ll respond shortly.
         </p>
       </div>
 
@@ -146,7 +146,7 @@ export default function EnquirySection({
                 placeholder="e.g. Rahul Nair"
                 value={formData.full_name}
                 onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
-                className="w-full px-3.5 py-2.5 text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#0d3b27] focus:bg-white transition-all"
+                className="w-full px-3.5 py-2.5 text-base sm:text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#0d3b27] focus:bg-white transition-all"
               />
             </div>
 
@@ -161,7 +161,7 @@ export default function EnquirySection({
                 placeholder="+91 98470 12345"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="w-full px-3.5 py-2.5 text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#0d3b27] focus:bg-white transition-all"
+                className="w-full px-3.5 py-2.5 text-base sm:text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#0d3b27] focus:bg-white transition-all"
               />
             </div>
           </div>
@@ -177,7 +177,7 @@ export default function EnquirySection({
                 placeholder="rahul@example.com"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full px-3.5 py-2.5 text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#0d3b27] focus:bg-white transition-all"
+                className="w-full px-3.5 py-2.5 text-base sm:text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#0d3b27] focus:bg-white transition-all"
               />
             </div>
 
@@ -189,7 +189,7 @@ export default function EnquirySection({
               <select
                 value={formData.product_interest}
                 onChange={(e) => setFormData({ ...formData, product_interest: e.target.value })}
-                className="w-full px-3.5 py-2.5 text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#0d3b27] focus:bg-white transition-all text-stone-700"
+                className="w-full min-w-0 max-w-full px-3.5 py-2.5 text-base sm:text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#0d3b27] focus:bg-white transition-all text-stone-700"
               >
                 <optgroup label="Consultations &amp; Treatments">
                   <option value="General Ayurvedic Consultation">General Ayurvedic Consultation</option>
@@ -218,7 +218,7 @@ export default function EnquirySection({
                 type="date"
                 value={formData.preferred_date}
                 onChange={(e) => setFormData({ ...formData, preferred_date: e.target.value })}
-                className="w-full px-3.5 py-2.5 text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#0d3b27] focus:bg-white transition-all text-stone-700"
+                className="w-full min-w-0 max-w-full px-3.5 py-2.5 text-base sm:text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#0d3b27] focus:bg-white transition-all text-stone-700"
               />
             </div>
 
@@ -229,7 +229,7 @@ export default function EnquirySection({
               <select
                 value={formData.preferred_time}
                 onChange={(e) => setFormData({ ...formData, preferred_time: e.target.value })}
-                className="w-full px-3.5 py-2.5 text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#0d3b27] focus:bg-white transition-all text-stone-700"
+                className="w-full min-w-0 max-w-full px-3.5 py-2.5 text-base sm:text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#0d3b27] focus:bg-white transition-all text-stone-700"
               >
                 <option value="Morning (9:30 AM - 1:00 PM)">Morning (9:30 AM - 1:00 PM)</option>
                 <option value="Afternoon (2:00 PM - 4:30 PM)">Afternoon (2:00 PM - 4:30 PM)</option>
@@ -249,7 +249,7 @@ export default function EnquirySection({
               placeholder="Describe your health requirement or specific product questions..."
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              className="w-full px-3.5 py-2.5 text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#0d3b27] focus:bg-white transition-all resize-none"
+              className="w-full px-3.5 py-2.5 text-base sm:text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#0d3b27] focus:bg-white transition-all resize-none"
             />
           </div>
 
@@ -260,7 +260,7 @@ export default function EnquirySection({
               id="consent"
               checked={formData.consent}
               onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
-              className="mt-0.5 rounded text-emerald-800 focus:ring-emerald-700 border-stone-300"
+              className="mt-0.5 w-4 h-4 rounded text-emerald-800 focus:ring-emerald-700 border-stone-300 flex-shrink-0"
             />
             <label htmlFor="consent" className="text-[11px] text-stone-500 leading-snug">
               I agree to allow PVS Ayurvedics to contact me regarding this enquiry. Your details will be used only to respond to your enquiry.
@@ -271,7 +271,7 @@ export default function EnquirySection({
           <button
             type="submit"
             disabled={loading}
-            className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-[#0d3b27] text-white text-xs font-semibold hover:bg-[#165b33] transition-all duration-200 shadow-sm disabled:opacity-70 disabled:cursor-not-allowed group"
+            className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-md bg-[#0d3b27] text-white text-xs font-bold tracking-[0.14em] uppercase hover:bg-[#165b33] transition-all duration-200 shadow-sm disabled:opacity-70 disabled:cursor-not-allowed group"
           >
             {loading ? (
               <>
@@ -280,8 +280,8 @@ export default function EnquirySection({
               </>
             ) : (
               <>
-                <span>Submit Enquiry</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                <span>Send Care Enquiry</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </>
             )}
           </button>

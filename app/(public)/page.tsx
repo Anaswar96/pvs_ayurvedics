@@ -4,10 +4,10 @@ import AboutSection from "@/components/public/AboutSection";
 import ProductsSection from "@/components/public/ProductsSection";
 import ServicesSection from "@/components/public/ServicesSection";
 import KeralaHeritage from "@/components/public/KeralaHeritage";
-import TestimonialsSection from "@/components/public/TestimonialsSection";
 import CtaBanner from "@/components/public/CtaBanner";
 import EnquirySection from "@/components/public/EnquirySection";
 import LocationSection from "@/components/public/LocationSection";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   getSiteSettings,
   getWebsiteSections,
@@ -15,9 +15,22 @@ import {
   getCategories,
   getProducts,
   getServices,
-  getBanners,
-  getTestimonials,
 } from "@/lib/supabase/queries";
+
+export const metadata = buildPageMetadata({
+  title: "PVS Ayurvedics | Ayurvedic Clinic & Pilesaaram Care — Manjeri, Kerala",
+  description:
+    "Authentic Kerala Ayurvedic clinic and herbal formulations in Manjeri, Malappuram. Chat with our Ayurvedic doctor directly and explore Pilesaaram (പൈൽസ്സാരം) for Piles, Fistula & Fissure care.",
+  path: "/",
+  keywords: [
+    "PVS Ayurvedics Manjeri",
+    "Pilesaaram",
+    "പൈൽസ്സാരം",
+    "Piles Ayurvedic treatment Manjeri",
+    "Fistula Fissure Ayurveda Kerala",
+    "Ayurvedic clinic Malappuram",
+  ],
+});
 
 export const revalidate = 60; // ISR revalidation every 60 seconds
 
@@ -29,8 +42,6 @@ export default async function HomePage() {
     categories,
     products,
     services,
-    banners,
-    testimonials,
   ] = await Promise.all([
     getSiteSettings(),
     getWebsiteSections(),
@@ -38,8 +49,6 @@ export default async function HomePage() {
     getCategories(),
     getProducts({ featuredOnly: false }),
     getServices(),
-    getBanners(),
-    getTestimonials(),
   ]);
 
   // Find individual section configurations by key
@@ -53,58 +62,68 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-0">
-      {/* 1. Hero Section (Malayalam + English + Trust Badges) */}
+      {/* 1. Editorial Hero Banner + Soft Architectural Trust Strip */}
       <HeroSection
         section={heroSection}
         trustPoints={trustPoints}
         settings={settings}
       />
 
-      {/* 2. Our Story / About Section */}
-      <AboutSection section={aboutSection} />
-
-      {/* 3. Products Section (Category Tabs + 10 Products + Right Promo Card) */}
-      <ProductsSection
-        section={productsSection}
-        products={products}
-        categories={categories}
-        banners={banners}
-        whatsappNumber={settings.whatsapp_number}
-      />
-
-      {/* 4. Services Section (Holistic Care for Your Well-being) */}
+      {/* 2. Services Section (Editorial Header + Offset-Frame Numbered Cards + Doctor Chat) */}
       <ServicesSection
         section={servicesSection}
         services={services}
+        whatsappNumber={settings.whatsapp_number}
       />
 
-      {/* 5. Middle Trio Row: Kerala Heritage + Testimonials + Wellness Journey CTA */}
-      <section className="py-14 lg:py-20 bg-ayur-cream border-t border-emerald-900/5">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-            {/* Card 1: Wellness Rooted in Kerala */}
-            <KeralaHeritage section={keralaStorySection} />
-
-            {/* Card 2: What Our Customers Say Carousel */}
-            <TestimonialsSection testimonials={testimonials} />
-
-            {/* Card 3: Your Wellness Journey Starts Here CTA */}
-            <CtaBanner section={ctaJourneySection} settings={settings} />
+      {/* 3. Kerala Heritage & Wellness Journey Visual Duo */}
+      <section className="py-12 sm:py-16 bg-[#f4efe4] border-b border-[#0d3b27]/10 overflow-x-clip">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+            <div className="lg:col-span-7 min-w-0">
+              <KeralaHeritage section={keralaStorySection} />
+            </div>
+            <div className="lg:col-span-5 min-w-0">
+              <CtaBanner section={ctaJourneySection} settings={settings} />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 6. Bottom 2-Column Section: Send Us an Enquiry + Visit Our Location */}
-      <section className="py-14 lg:py-20 bg-white border-t border-emerald-900/5">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-            {/* Left Col: Send Us an Enquiry Form */}
-            <div className="lg:col-span-7">
+      {/* 4. Deep Forest-Emerald Brand & Approach Band with Angled Cutout */}
+      <AboutSection section={aboutSection} />
+
+      {/* 5. Products Showcase (Category Tabs + Auto-Scrolling Marquee) */}
+      <ProductsSection
+        section={productsSection}
+        products={products}
+        categories={categories}
+        whatsappNumber={settings.whatsapp_number}
+      />
+
+      {/* 6. Dark Midnight-Emerald Pre-Footer: "Let's find the right care." + Embedded Enquiry & Map */}
+      <section className="py-12 sm:py-16 lg:py-24 bg-[#092619] text-white overflow-x-clip">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10 sm:space-y-12">
+          <div className="max-w-2xl space-y-3">
+            <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.18em] text-[#dfba73] uppercase block">
+              We&apos;re Here To Guide Your Wellness
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal font-serif-ayur text-white leading-[1.1]">
+              Let&apos;s find the right care.
+            </h2>
+            <p className="text-sm sm:text-base text-emerald-100/80 leading-relaxed max-w-xl font-light">
+              Looking for authentic herbal remedies or physician guidance for yourself or your family? Start a conversation with our team in Manjeri.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-stretch">
+            {/* Left Col: Crisp White Conversation Enquiry Card */}
+            <div className="lg:col-span-7 min-w-0">
               <EnquirySection products={products} services={services} />
             </div>
 
-            {/* Right Col: Visit Our Location & Map */}
-            <div className="lg:col-span-5">
+            {/* Right Col: Clinic Location & Map */}
+            <div className="lg:col-span-5 min-w-0">
               <LocationSection settings={settings} section={locationSection} />
             </div>
           </div>

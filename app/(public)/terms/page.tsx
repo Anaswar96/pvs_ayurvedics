@@ -1,11 +1,13 @@
 import React from "react";
 import Link from "next/link";
 import { getSiteSettings } from "@/lib/supabase/queries";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Terms and Conditions | PVS Ayurvedics",
   description: "Terms and conditions for using PVS Ayurvedics website, consultations, and herbal products.",
-};
+  path: "/terms",
+});
 
 export default async function TermsPage() {
   const settings = await getSiteSettings();

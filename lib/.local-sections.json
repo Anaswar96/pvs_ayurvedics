@@ -10,15 +10,15 @@
     "cta_url": "",
     "secondary_cta_text": "",
     "secondary_cta_url": "",
-    "image_url": "https://res.cloudinary.com/cj5pfdzi/image/upload/v1789024868/pvs-ayurvedics/hero/if4tk6fzoyyybuzccooh.webp",
-    "mobile_image_url": "/images/hero-ayurvedic.svg",
+    "image_url": "/images/hero-banner-premium.jpg",
+    "mobile_image_url": "/images/hero-banner-premium.jpg",
     "is_visible": true,
     "sort_order": 1,
     "meta_data": {
       "hero_banners": [
         {
           "id": "slide-1",
-          "image_url": "https://res.cloudinary.com/cj5pfdzi/image/upload/v1789024868/pvs-ayurvedics/hero/if4tk6fzoyyybuzccooh.webp",
+          "image_url": "/images/hero-banner-premium.jpg",
           "link": "/products"
         }
       ]
@@ -112,7 +112,7 @@
     "cta_text": "Book a Consultation",
     "cta_url": "/enquiry",
     "secondary_cta_text": "Chat on WhatsApp",
-    "secondary_cta_url": "https://wa.me/919061853542?text=Hello%20PVS%20Ayurvedics,%20I%20want%20to%20book%20an%20Ayurvedic%20consultation.",
+    "secondary_cta_url": "https://wa.me/919496833542?text=Hello%20PVS%20Ayurvedics,%20I%20want%20to%20book%20an%20Ayurvedic%20consultation.",
     "image_url": "/images/journey-banner.svg",
     "mobile_image_url": null,
     "is_visible": true,

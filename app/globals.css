@@ -18,13 +18,25 @@
     --card-bg: #ffffff;
   }
 
+  html {
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    scroll-behavior: smooth;
+    max-width: 100%;
+  }
+
   body {
     background-color: var(--cream);
     color: var(--text-main);
     font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    overflow-x: hidden;
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    max-width: 100%;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
   }
 
   h1, h2, h3, .font-serif-ayur {
@@ -69,18 +81,32 @@
   border-color: #e2ebe4;
 }
 
-/* Luxury Card & Glassmorphism styles */
+/* Luxury Card & Editorial styles */
 .ayur-card {
   background: #ffffff;
-  border: 1px solid #e7eee9;
-  border-radius: 1rem;
+  border: 1px solid #e2ebe4;
+  border-radius: 0.75rem;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ayur-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 30px -10px rgba(13, 59, 39, 0.08);
-  border-color: #c8decb;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 28px -12px rgba(13, 59, 39, 0.1);
+  border-color: #b7d2be;
+}
+
+/* Signature architectural offset block frame */
+.ayur-offset-frame {
+  box-shadow: 10px 10px 0px 0px #0d3b27;
+}
+
+.ayur-offset-frame-soft {
+  box-shadow: 8px 8px 0px 0px rgba(13, 59, 39, 0.14);
+}
+
+/* Angled editorial cutout for heritage/story section */
+.ayur-cutout-frame {
+  clip-path: polygon(0 10%, 18% 0, 82% 0, 100% 10%, 100% 100%, 0 100%);
 }
 
 .ayur-glass {
@@ -101,20 +127,80 @@
   text-transform: uppercase;
 }
 
-/* Pulse animation for floating WhatsApp */
+/* Refined emerald & brushed-gold animations for floating WhatsApp */
 @keyframes pulse-subtle {
   0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.4);
+    box-shadow: 0 12px 30px -8px rgba(7, 34, 19, 0.55), 0 0 0 0 rgba(223, 186, 115, 0.35);
   }
-  50% {
-    transform: scale(1.06);
-    box-shadow: 0 15px 35px -5px rgba(37, 211, 102, 0.6);
+  55% {
+    box-shadow: 0 16px 36px -8px rgba(7, 34, 19, 0.72), 0 0 0 7px rgba(223, 186, 115, 0);
   }
 }
 
 .animate-pulse-subtle {
-  animation: pulse-subtle 3s infinite ease-in-out;
+  animation: pulse-subtle 3.4s infinite ease-out;
+}
+
+@keyframes pvs-wa-shimmer {
+  0%, 55% {
+    transform: translateX(-140%) skewX(-20deg);
+    opacity: 0;
+  }
+  65% {
+    opacity: 1;
+  }
+  90%, 100% {
+    transform: translateX(260%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.animate-wa-shimmer {
+  animation: pvs-wa-shimmer 5.5s infinite ease-in-out;
+}
+
+/* Smooth horizontal auto-scroll marquee for Services showcase */
+@keyframes pvs-services-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.pvs-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: pvs-services-marquee 42s linear infinite;
+}
+
+.pvs-marquee-wrapper:hover .pvs-marquee-track,
+.pvs-marquee-wrapper:focus-within .pvs-marquee-track,
+.pvs-marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pvs-marquee-wrapper {
+    overflow-x: auto;
+  }
+  .pvs-marquee-track,
+  .animate-pulse-subtle,
+  .animate-wa-shimmer {
+    animation: none;
+  }
+}
+
+/* Hide scrollbars on horizontal touch scrollers */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 /* Malayalam font rendering enhancer */

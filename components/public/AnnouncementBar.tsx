@@ -14,7 +14,7 @@ export default function AnnouncementBar({ announcements }: AnnouncementBarProps)
 
   const content = (
     <div
-      className="text-xs md:text-sm py-2 px-4 text-center font-medium tracking-wide flex items-center justify-center gap-2 transition-colors duration-200"
+      className="text-[11px] sm:text-xs md:text-sm py-2 px-3 sm:px-4 text-center font-medium tracking-wide flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 leading-snug transition-colors duration-200"
       style={{
         backgroundColor: activeAnnouncement.bg_color || "#0d3b27",
         color: activeAnnouncement.text_color || "#ffffff",
@@ -22,7 +22,7 @@ export default function AnnouncementBar({ announcements }: AnnouncementBarProps)
     >
       <span>{activeAnnouncement.text}</span>
       {activeAnnouncement.link_url && (
-        <span className="underline underline-offset-4 text-emerald-200 text-xs hover:text-white transition-colors">
+        <span className="underline underline-offset-4 text-emerald-200 text-[11px] sm:text-xs hover:text-white transition-colors whitespace-nowrap">
           Learn More &rarr;
         </span>
       )}

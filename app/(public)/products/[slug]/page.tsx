@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import {
   getProductBySlug,
@@ -10,6 +9,7 @@ import {
 } from "@/lib/supabase/queries";
 import { getProductWhatsAppLink } from "@/lib/utils";
 import ProductCard from "@/components/public/ProductCard";
+import ProductImageGallery from "@/components/public/ProductImageGallery";
 import EnquirySection from "@/components/public/EnquirySection";
 import {
   MessageCircle,
@@ -18,8 +18,21 @@ import {
   CheckCircle2,
   Calendar,
   Sparkles,
+  HelpCircle,
+  ChevronDown,
+  BookOpen,
+  ArrowRight,
 } from "lucide-react";
 import type { Metadata } from "next";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildProductJsonLd,
+  PILESAARAM_FAQS,
+  serializeJsonLd,
+} from "@/lib/seo";
+import { getProductSymptomKeywords } from "@/lib/search-keywords";
+import { getBlogPostsForProduct } from "@/lib/blog-data";
 
 interface ProductPageProps {
   params: Promise<{
@@ -37,12 +50,33 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     };
   }
 
+  const canonicalPath = `/products/${product.slug}`;
+  const title = product.meta_title || `${product.name} | PVS Ayurvedics Manjeri Kerala`;
+  const description = product.meta_description || product.short_description;
+  const keywords = Array.from(
+    new Set([
+      product.name,
+      product.category?.name || "Ayurvedic Formulation",
+      "PVS Ayurvedics Manjeri",
+      "Kerala Ayurveda",
+      ...getProductSymptomKeywords(product),
+    ])
+  );
+
   return {
-    title: product.meta_title || `${product.name} | PVS Ayurvedics Manjeri Kerala`,
-    description: product.meta_description || product.short_description,
+    title,
+    description,
+    keywords,
+    alternates: {
+      canonical: canonicalPath,
+    },
     openGraph: {
-      title: product.name,
-      description: product.short_description,
+      title,
+      description,
+      url: canonicalPath,
+      siteName: "PVS Ayurvedics",
+      locale: "en_IN",
+      type: "website",
       images: [
         {
           url: product.main_image,
@@ -51,6 +85,12 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
           alt: product.name,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [product.main_image],
     },
   };
 }
@@ -74,21 +114,53 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     product.sku
   );
 
-  // Related products in the same category (excluding current)
-  const relatedProducts = allProducts
-    .filter((p) => p.id !== product.id && (p.category_id === product.category_id || !product.category_id))
-    .slice(0, 4);
+  // Related products in the same category (or other catalog picks if category has 1 item)
+  const sameCategoryProducts = allProducts.filter(
+    (p) => p.id !== product.id && p.category_id === product.category_id
+  );
+  const relatedProducts = (
+    sameCategoryProducts.length > 0
+      ? sameCategoryProducts
+      : allProducts.filter((p) => p.id !== product.id)
+  ).slice(0, 4);
 
   const gallery = product.gallery_images && product.gallery_images.length > 0
     ? product.gallery_images
     : [product.main_image];
 
+  const isPilesaaram = product.slug === "pilesaaram";
+  const relatedGuides = getBlogPostsForProduct(product.slug);
+  const productJsonLd = buildProductJsonLd(product);
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products" },
+    ...(product.category
+      ? [{ name: product.category.name, path: `/products?category=${product.category.slug}` }]
+      : []),
+    { name: product.name, path: `/products/${product.slug}` },
+  ]);
+  const faqJsonLd = isPilesaaram ? buildFaqJsonLd(PILESAARAM_FAQS) : null;
+
   return (
-    <div className="py-10 lg:py-16 bg-ayur-cream min-h-screen">
+    <div className="py-8 sm:py-10 lg:py-16 bg-ayur-cream min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(productJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
+        />
+      )}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Breadcrumb */}
-        <div className="inline-flex items-center gap-2 text-xs text-stone-500 font-medium mb-8">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-500 font-medium mb-6 sm:mb-8">
           <Link href="/" className="hover:text-[#0d3b27]">Home</Link>
           <span>/</span>
           <Link href="/products" className="hover:text-[#0d3b27]">Products</Link>
@@ -108,42 +180,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </div>
 
         {/* Main Product Hero Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 bg-white p-6 sm:p-10 rounded-3xl border border-emerald-900/10 shadow-sm mb-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 bg-white p-4 sm:p-10 rounded-3xl border border-emerald-900/10 shadow-sm mb-10 sm:mb-14">
           
-          {/* Left: Product Images Gallery */}
-          <div className="lg:col-span-5 space-y-4">
-            <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-stone-50 border border-stone-100 flex items-center justify-center p-6">
-              <Image
-                src={product.main_image}
-                alt={product.name}
-                fill
-                priority
-                className="object-contain p-6 transition-transform duration-500 hover:scale-105"
-              />
-            </div>
-
-            {/* Gallery Thumbnails */}
-            {gallery.length > 1 && (
-              <div className="flex items-center gap-3 overflow-x-auto pb-2">
-                {gallery.map((img, idx) => (
-                  <div
-                    key={idx}
-                    className="relative w-20 h-20 rounded-xl overflow-hidden bg-stone-50 border border-stone-200 flex-shrink-0 cursor-pointer hover:border-emerald-700"
-                  >
-                    <Image
-                      src={img}
-                      alt={`${product.name} thumbnail ${idx + 1}`}
-                      fill
-                      className="object-contain p-2"
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          {/* Left: Interactive Product Images Gallery */}
+          <ProductImageGallery images={gallery} productName={product.name} />
 
           {/* Right: Product Details & Actions */}
-          <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
+          <div className="lg:col-span-7 min-w-0 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               
               {/* Category & SKU Badges */}
@@ -189,22 +232,22 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-sm font-bold shadow-md transition-all duration-200"
+                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-full bg-[#0d3b27] hover:bg-[#165b33] text-white text-sm font-bold shadow-md transition-all duration-200"
                 >
-                  <MessageCircle className="w-5 h-5 fill-white" />
+                  <MessageCircle className="w-5 h-5 text-[#dfba73]" />
                   <span>Enquire / Order on WhatsApp</span>
                 </a>
 
                 <a
                   href="#book-consultation"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#0d3b27] hover:bg-[#165b33] text-white text-sm font-semibold transition-all duration-200"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full border border-[#0d3b27]/25 bg-white hover:bg-[#edf3ee] text-[#0d3b27] text-sm font-semibold transition-all duration-200"
                 >
                   <Calendar className="w-4 h-4" />
                   <span>Consult Physician</span>
                 </a>
               </div>
 
-              <div className="flex items-center justify-between text-xs text-stone-500 pt-2 px-1">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 text-xs text-stone-500 pt-2 px-1">
                 <span className="flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-700" />
                   100% Quality Tested
@@ -213,7 +256,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   <Leaf className="w-4 h-4 text-emerald-700" />
                   Pure Natural Herbs
                 </span>
-                <span className="flex items-center gap-1.5 hidden sm:inline-flex">
+                <span className="flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4 text-emerald-700" />
                   Manjeri Clinic Support
                 </span>
@@ -225,7 +268,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </div>
 
         {/* Detailed Information Tabs / Panels */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-12 sm:mb-16">
           
           {/* Key Ingredients */}
           {product.ingredients && product.ingredients.length > 0 && (
@@ -278,6 +321,93 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
         </div>
 
+        {/* Confidential Care & Frequently Asked Questions (Pilesaaram Flagship) */}
+        {isPilesaaram && (
+          <section className="mb-12 sm:mb-16 rounded-3xl bg-white border border-[#0d3b27]/12 shadow-sm p-6 sm:p-10 space-y-6">
+            <div className="max-w-2xl space-y-2">
+              <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] uppercase text-emerald-800">
+                <HelpCircle className="w-4 h-4 text-[#0d3b27]" />
+                <span>Confidential Care &amp; Common Questions</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-normal font-serif-ayur text-[#0d3b27] leading-snug">
+                Frequently Asked Questions about Pilesaaram
+              </h2>
+              <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                Clear, private answers regarding Ayurvedic support for Piles, Fistula &amp; Fissure at our Manjeri clinic.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {PILESAARAM_FAQS.map((faq) => (
+                <details
+                  key={faq.question}
+                  className="group rounded-2xl bg-[#fcfbf7] border border-[#0d3b27]/10 p-5 open:border-[#0d3b27]/30 open:bg-white transition-all"
+                >
+                  <summary className="flex items-start justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-[#0d3b27] leading-snug">
+                    <span>{faq.question}</span>
+                    <ChevronDown className="w-4 h-4 text-[#b38f4d] flex-shrink-0 mt-0.5 transition-transform group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-3 pt-3 border-t border-[#0d3b27]/10 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Related Educational Health Guides (Topic Cluster Internal Links) */}
+        {relatedGuides.length > 0 && (
+          <section className="mb-12 sm:mb-16 space-y-5">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <span className="text-[11px] font-bold tracking-[0.16em] text-emerald-800 uppercase block mb-1">
+                  Ayurvedic Health Guides
+                </span>
+                <h2 className="text-2xl font-normal font-serif-ayur text-[#0d3b27]">
+                  Learn More About Care &amp; Diet
+                </h2>
+              </div>
+              <Link
+                href="/blog"
+                className="text-xs font-bold text-[#0d3b27] hover:underline inline-flex items-center gap-1"
+              >
+                <span>Visit Health Journal</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+              {relatedGuides.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  href={`/blog/${guide.slug}`}
+                  className="group rounded-2xl bg-white border border-[#0d3b27]/12 hover:border-[#0d3b27]/35 p-5 sm:p-6 shadow-xs transition-all flex flex-col justify-between space-y-3"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                      <span className="inline-flex items-center gap-1.5">
+                        <BookOpen className="w-3.5 h-3.5" />
+                        <span>{guide.category}</span>
+                      </span>
+                      <span className="text-stone-400 font-normal normal-case">{guide.readTime}</span>
+                    </div>
+                    <h3 className="text-base sm:text-lg font-medium font-serif-ayur text-[#0d3b27] group-hover:text-[#165b33] transition-colors leading-snug">
+                      {guide.title}
+                    </h3>
+                    <p className="text-xs text-emerald-800 malayalam-text">{guide.malayalamSubtitle}</p>
+                    <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed">{guide.excerpt}</p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0d3b27]">
+                    <span>Read Guide</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* In-page Consultation Booking */}
         <div id="book-consultation" className="mb-16">
           <div className="max-w-3xl mx-auto">
@@ -311,7 +441,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-6">
               {relatedProducts.map((p) => (
                 <ProductCard
                   key={p.id}

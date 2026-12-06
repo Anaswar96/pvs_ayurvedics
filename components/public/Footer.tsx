@@ -8,6 +8,8 @@ import {
   Phone,
   Mail,
   ArrowRight,
+  ArrowUpRight,
+  ArrowUp,
   CheckCircle2,
   Leaf,
 } from "lucide-react";
@@ -52,35 +54,35 @@ export default function Footer({ settings }: FooterProps) {
     { label: "About Us", href: "/about" },
     { label: "Products", href: "/products" },
     { label: "Services", href: "/services" },
-    { label: "Our Approach", href: "/about#approach" },
+    { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/contact" },
   ];
 
   return (
-    <footer className="bg-[#092619] text-emerald-100 border-t border-emerald-950/40 pt-14 pb-8">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="bg-[#072213] text-emerald-100 border-t border-emerald-950/60 pt-12 sm:pt-16 pb-24 sm:pb-10">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-6 lg:px-8">
         
-        {/* Main 4-Column Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-emerald-900/40">
+        {/* Main Editorial Footer Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-10 sm:pb-12 border-b border-white/10">
           
           {/* Col 1: Brand & Malayalam Tagline */}
           <div className="lg:col-span-4 space-y-4">
-            <Logo variant="light" height={60} logoUrl={settings.logo_url} />
+            <Logo variant="light" height={58} logoUrl={settings.logo_url} />
             
             <p className="text-sm font-semibold text-emerald-200 malayalam-text">
               {settings.malayalam_headline || "ആരോഗ്യത്തിന് ആയുർവേദത്തിന്റെ കരുതൽ"}
             </p>
-            <p className="text-xs text-emerald-300/80 leading-relaxed max-w-sm">
+            <p className="text-xs text-emerald-200/70 leading-relaxed max-w-sm">
               Traditional care for a healthier tomorrow. Bringing authentic Kerala Ayurveda closer to your everyday life.
             </p>
 
             {/* Social Icons */}
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex items-center gap-3 pt-1">
               <a
                 href={settings.facebook_url || "https://facebook.com"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-emerald-900/60 hover:bg-emerald-700 text-emerald-200 flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-emerald-100 flex items-center justify-center transition-colors"
                 aria-label="Facebook"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -91,7 +93,7 @@ export default function Footer({ settings }: FooterProps) {
                 href={settings.instagram_url || "https://instagram.com"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-emerald-900/60 hover:bg-emerald-700 text-emerald-200 flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-emerald-100 flex items-center justify-center transition-colors"
                 aria-label="Instagram"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -102,7 +104,7 @@ export default function Footer({ settings }: FooterProps) {
                 href={settings.youtube_url || "https://youtube.com"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-emerald-900/60 hover:bg-emerald-700 text-emerald-200 flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-emerald-100 flex items-center justify-center transition-colors"
                 aria-label="YouTube"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -113,7 +115,7 @@ export default function Footer({ settings }: FooterProps) {
                 href={getWhatsAppLink(settings.whatsapp_number)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-emerald-900/60 hover:bg-emerald-700 text-emerald-200 flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-emerald-100 flex items-center justify-center transition-colors"
                 aria-label="WhatsApp"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -121,17 +123,17 @@ export default function Footer({ settings }: FooterProps) {
             </div>
           </div>
 
-          {/* Col 2: Quick Links */}
+          {/* Col 2: Quick Links (2-col on mobile like editorial reference) */}
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold tracking-widest text-emerald-400 uppercase">
-              Quick Links
+            <h4 className="text-[10px] font-bold tracking-[0.18em] text-[#dfba73] uppercase">
+              Explore
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="grid grid-cols-2 lg:grid-cols-1 gap-x-6 gap-y-2.5 text-sm">
               {quickLinks.map((lnk, idx) => (
                 <li key={idx}>
                   <Link
                     href={lnk.href}
-                    className="text-emerald-200/80 hover:text-white transition-colors block py-0.5"
+                    className="text-emerald-100/80 hover:text-white transition-colors block py-0.5"
                   >
                     {lnk.label}
                   </Link>
@@ -140,13 +142,28 @@ export default function Footer({ settings }: FooterProps) {
             </ul>
           </div>
 
-          {/* Col 3: Contact Us */}
+          {/* Col 3: Let's Connect */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-bold tracking-widest text-emerald-400 uppercase">
-              Contact Us
+            <h4 className="text-[10px] font-bold tracking-[0.18em] text-[#dfba73] uppercase">
+              Let&apos;s Connect
             </h4>
-            <ul className="space-y-2.5 text-xs text-emerald-200/80">
-              <li className="flex items-start gap-2.5">
+            <ul className="space-y-3 text-xs text-emerald-100/80">
+              <li>
+                <a
+                  href={getWhatsAppLink(
+                    settings.whatsapp_number,
+                    "Hello Doctor, I would like to consult regarding my health concern."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-[#dfba73] transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#dfba73]" />
+                  <span>Chat with our doctor</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5 pt-1">
                 <MapPin className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
                 <span>{settings.address || "Manjeri, Malappuram, Kerala"}</span>
               </li>
@@ -154,17 +171,6 @@ export default function Footer({ settings }: FooterProps) {
                 <Phone className="w-4 h-4 text-emerald-400 flex-shrink-0" />
                 <a href={`tel:${settings.phone}`} className="hover:text-white transition-colors">
                   {settings.phone || "+91 9061-853-542"}
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <MessageCircle className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                <a
-                  href={getWhatsAppLink(settings.whatsapp_number)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
-                >
-                  Chat on WhatsApp
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
@@ -178,15 +184,15 @@ export default function Footer({ settings }: FooterProps) {
 
           {/* Col 4: Newsletter */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-bold tracking-widest text-emerald-400 uppercase">
-              Newsletter
+            <h4 className="text-[10px] font-bold tracking-[0.18em] text-[#dfba73] uppercase">
+              Wellness Updates
             </h4>
-            <p className="text-xs text-emerald-300/80 leading-relaxed">
-              Get updates on new products and wellness tips.
+            <p className="text-xs text-emerald-200/70 leading-relaxed">
+              Get updates on new Ayurvedic formulations and seasonal wellness tips.
             </p>
 
             {subscribed ? (
-              <div className="p-3 rounded-xl bg-emerald-900/60 text-emerald-200 text-xs flex items-center gap-2 border border-emerald-700/40">
+              <div className="p-3 rounded-lg bg-emerald-900/60 text-emerald-200 text-xs flex items-center gap-2 border border-emerald-700/40">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
                 <span>Thank you for subscribing!</span>
               </div>
@@ -198,12 +204,12 @@ export default function Footer({ settings }: FooterProps) {
                   placeholder="Your email address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-3.5 pr-12 py-2.5 text-xs bg-white text-stone-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-400 placeholder:text-stone-400"
+                  className="w-full pl-3.5 pr-12 py-2.5 text-base sm:text-xs bg-white text-stone-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#dfba73] placeholder:text-stone-400"
                 />
                 <button
                   type="submit"
                   disabled={loading}
-                  className="absolute right-1 top-1 bottom-1 px-3 bg-[#0d3b27] text-white rounded-lg hover:bg-[#165b33] transition-colors flex items-center justify-center"
+                  className="absolute right-1 top-1 bottom-1 px-3 bg-[#0d3b27] text-white rounded-md hover:bg-[#165b33] transition-colors flex items-center justify-center"
                   aria-label="Subscribe"
                 >
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -223,18 +229,9 @@ export default function Footer({ settings }: FooterProps) {
 
         </div>
 
-        {/* Bottom Copyright & Tagline Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-400/70">
+        {/* Bottom Copyright, Tagline & Back to Top */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-200/60">
           <p>© {new Date().getFullYear()} PVS Ayurvedics. All rights reserved.</p>
-
-          <div className="flex items-center gap-2 text-emerald-300/90 font-medium">
-            <span>Care</span>
-            <span>|</span>
-            <span>Balance</span>
-            <span>|</span>
-            <span>Natural Living</span>
-            <Leaf className="w-3.5 h-3.5 text-emerald-400 ml-0.5" />
-          </div>
 
           <div className="flex items-center gap-4 text-[11px]">
             <Link href="/privacy-policy" className="hover:text-emerald-200 transition-colors">
@@ -243,7 +240,23 @@ export default function Footer({ settings }: FooterProps) {
             <Link href="/terms" className="hover:text-emerald-200 transition-colors">
               Terms &amp; Conditions
             </Link>
+            <button
+              type="button"
+              onClick={() => {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                document.documentElement.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              className="inline-flex items-center gap-1 py-1.5 px-2 text-emerald-200/80 hover:text-white transition-colors"
+            >
+              <span>Back to top</span>
+              <ArrowUp className="w-3 h-3" />
+            </button>
           </div>
+        </div>
+
+        <div className="mt-4 flex items-center justify-center sm:justify-start gap-2 text-[11px] text-emerald-300/70">
+          <span>For you. For your family. Natural living.</span>
+          <Leaf className="w-3.5 h-3.5 text-emerald-400" />
         </div>
 
       </div>

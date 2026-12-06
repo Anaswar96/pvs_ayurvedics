@@ -152,8 +152,7 @@ export default function ContentManager({
     return [
       {
         id: "slide-1",
-        image_url:
-          "https://res.cloudinary.com/cj5pfdzi/image/upload/v1789024868/pvs-ayurvedics/hero/if4tk6fzoyyybuzccooh.webp",
+        image_url: "/images/hero-banner-premium.jpg",
         link: "/products",
       },
     ];
@@ -367,25 +366,25 @@ export default function ContentManager({
             activeTab === "about" ||
             activeTab === "cta" ||
             activeTab === "heritage") && (
-            <button
-              type="button"
-              disabled={savingSections}
-              onClick={handleSaveSections}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0d3b27] text-white text-xs font-semibold hover:bg-[#165b33] transition-colors shadow-sm disabled:opacity-60"
-            >
-              {savingSections ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin text-emerald-300" />
-                  <span>Saving...</span>
-                </>
-              ) : (
-                <>
-                  <Save className="w-4 h-4 text-emerald-300" />
-                  <span>Save Website Sections</span>
-                </>
-              )}
-            </button>
-          )}
+              <button
+                type="button"
+                disabled={savingSections}
+                onClick={handleSaveSections}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0d3b27] text-white text-xs font-semibold hover:bg-[#165b33] transition-colors shadow-sm disabled:opacity-60"
+              >
+                {savingSections ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin text-emerald-300" />
+                    <span>Saving...</span>
+                  </>
+                ) : (
+                  <>
+                    <Save className="w-4 h-4 text-emerald-300" />
+                    <span>Save Website Sections</span>
+                  </>
+                )}
+              </button>
+            )}
 
           {(activeTab === "contact" || activeTab === "footer") && (
             <button
@@ -413,11 +412,10 @@ export default function ContentManager({
       {/* Toast Notification */}
       {toast && (
         <div
-          className={`p-4 rounded-2xl flex items-center gap-3 text-xs font-medium border animate-in fade-in ${
-            toast.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : "bg-red-50 border-red-200 text-red-800"
-          }`}
+          className={`p-4 rounded-2xl flex items-center gap-3 text-xs font-medium border animate-in fade-in ${toast.type === "success"
+            ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+            : "bg-red-50 border-red-200 text-red-800"
+            }`}
         >
           {toast.type === "success" ? (
             <Check className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -439,11 +437,10 @@ export default function ContentManager({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all ${
-                  isActive
-                    ? "bg-[#0d3b27] text-white shadow-xs"
-                    : "text-stone-600 hover:text-stone-900 hover:bg-stone-100"
-                }`}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all ${isActive
+                  ? "bg-[#0d3b27] text-white shadow-xs"
+                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-100"
+                  }`}
               >
                 <Icon className={`w-3.5 h-3.5 ${isActive ? "text-emerald-300" : "text-stone-400"}`} />
                 <span>{tab.label}</span>
@@ -474,11 +471,10 @@ export default function ContentManager({
               <button
                 type="button"
                 onClick={() => handleToggleSectionVisibility("hero")}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-colors border ${
-                  heroSection.is_visible
-                    ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                    : "bg-stone-100 border-stone-200 text-stone-500"
-                }`}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-colors border ${heroSection.is_visible
+                  ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                  : "bg-stone-100 border-stone-200 text-stone-500"
+                  }`}
               >
                 {heroSection.is_visible ? (
                   <>
@@ -733,11 +729,10 @@ export default function ContentManager({
             <button
               type="button"
               onClick={() => handleToggleSectionVisibility("our_story")}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-colors border ${
-                aboutSection.is_visible
-                  ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                  : "bg-stone-100 border-stone-200 text-stone-500"
-              }`}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-colors border ${aboutSection.is_visible
+                ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                : "bg-stone-100 border-stone-200 text-stone-500"
+                }`}
             >
               {aboutSection.is_visible ? (
                 <>
@@ -1055,11 +1050,10 @@ export default function ContentManager({
             <button
               type="button"
               onClick={() => handleToggleSectionVisibility("cta_journey")}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-colors border ${
-                ctaSection.is_visible
-                  ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                  : "bg-stone-100 border-stone-200 text-stone-500"
-              }`}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-colors border ${ctaSection.is_visible
+                ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                : "bg-stone-100 border-stone-200 text-stone-500"
+                }`}
             >
               {ctaSection.is_visible ? (
                 <>
@@ -1212,11 +1206,10 @@ export default function ContentManager({
             <button
               type="button"
               onClick={() => handleToggleSectionVisibility("kerala_story")}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-colors border ${
-                heritageSection.is_visible
-                  ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                  : "bg-stone-100 border-stone-200 text-stone-500"
-              }`}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-colors border ${heritageSection.is_visible
+                ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                : "bg-stone-100 border-stone-200 text-stone-500"
+                }`}
             >
               {heritageSection.is_visible ? (
                 <>

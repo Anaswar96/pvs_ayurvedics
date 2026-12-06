@@ -19,7 +19,8 @@ export default function Logo({
   logoUrl,
 }: LogoProps) {
   const defaultFallback = variant === "light" ? "/images/logo-white.png" : "/images/logo.png";
-  const logoSrc = logoUrl && logoUrl.trim() !== "" ? logoUrl : defaultFallback;
+  const hasCustomLogo = Boolean(logoUrl && logoUrl.trim() !== "" && logoUrl !== "/images/logo.png");
+  const logoSrc = hasCustomLogo ? (logoUrl as string) : defaultFallback;
   // Actual logo aspect ratio is ~1.1514 (943 / 819)
   const renderedWidth = width ?? Math.round(height * 1.1514);
 

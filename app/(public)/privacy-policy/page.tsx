@@ -1,11 +1,13 @@
 import React from "react";
 import Link from "next/link";
 import { getSiteSettings } from "@/lib/supabase/queries";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Privacy Policy | PVS Ayurvedics",
   description: "Privacy policy and patient data confidentiality standards of PVS Ayurvedics in Manjeri, Kerala.",
-};
+  path: "/privacy-policy",
+});
 
 export default async function PrivacyPolicyPage() {
   const settings = await getSiteSettings();

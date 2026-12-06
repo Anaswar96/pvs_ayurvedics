@@ -2,13 +2,15 @@ import React from "react";
 import Link from "next/link";
 import { getProducts, getServices } from "@/lib/supabase/queries";
 import EnquirySection from "@/components/public/EnquirySection";
+import { buildPageMetadata } from "@/lib/seo";
 import { ShieldCheck, HeartHandshake, Leaf, Clock } from "lucide-react";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Book Consultation & Product Enquiry | PVS Ayurvedics Manjeri",
   description:
-    "Schedule an Ayurvedic consultation with experienced physicians at PVS Ayurvedics in Manjeri or place product enquiries online.",
-};
+    "Schedule an Ayurvedic consultation with experienced physicians at PVS Ayurvedics in Manjeri or place herbal product enquiries online.",
+  path: "/enquiry",
+});
 
 export default async function EnquiryPage() {
   const [products, services] = await Promise.all([
@@ -17,8 +19,8 @@ export default async function EnquiryPage() {
   ]);
 
   return (
-    <div className="py-10 lg:py-16 bg-ayur-cream min-h-screen">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <div className="py-8 sm:py-10 lg:py-16 bg-ayur-cream min-h-screen">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
         
         {/* Header Breadcrumb & Title */}
         <div className="text-center space-y-3">

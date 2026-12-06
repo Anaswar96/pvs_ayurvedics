@@ -26,6 +26,7 @@ import {
   initialNavigationItems,
   initialEnquiries,
 } from "../initial-data";
+import { getProductSymptomKeywords, matchesProductSearch } from "../search-keywords";
 
 import fs from "fs";
 import path from "path";
@@ -101,6 +102,43 @@ export function deleteProductFromLocalStore(idOrSlug: string) {
   persistProducts(persisted);
 }
 
+const LEGACY_PRODUCT_IMAGE_MAP: Record<string, string> = {
+  "/images/products/herbal-hair-oil.svg": "/images/products/herbal-hair-oil.jpg",
+  "/images/products/immunity-care.svg": "/images/products/immunity-care.jpg",
+  "/images/products/digestive-support.svg": "/images/products/digestive-support.jpg",
+  "/images/products/skin-care-cream.svg": "/images/products/skin-care-cream.jpg",
+  "/images/products/respiratory-care.svg": "/images/products/respiratory-care.jpg",
+  "/images/products/pain-relief-oil.svg": "/images/products/pain-relief-oil.jpg",
+  "/images/products/detox-drink.svg": "/images/products/detox-herbal-drink.jpg",
+  "/images/products/womens-wellness.svg": "/images/products/womens-wellness.jpg",
+  "/images/products/joint-care.svg": "/images/products/joint-care.jpg",
+  "/images/products/kids-care.svg": "/images/products/kids-care.jpg",
+};
+
+function resolveProductImage(url: string): string {
+  return LEGACY_PRODUCT_IMAGE_MAP[url] || url;
+}
+
+function normalizeProductDefaults(prod: Product, allCats: Category[]): Product {
+  const category =
+    !prod.category && prod.category_id
+      ? allCats.find((c) => c.id === prod.category_id) || prod.category
+      : prod.category;
+  const main_image = prod.main_image
+    ? resolveProductImage(prod.main_image)
+    : "/images/products/herbal-hair-oil.jpg";
+  const gallery_images = Array.isArray(prod.gallery_images)
+    ? prod.gallery_images.map(resolveProductImage)
+    : [main_image];
+
+  return {
+    ...prod,
+    category,
+    main_image,
+    gallery_images,
+  };
+}
+
 function getAllCombinedProducts(dbProducts: Product[]): Product[] {
   const merged = [...dbProducts];
   const diskProducts = getPersistedProducts();
@@ -116,7 +154,9 @@ function getAllCombinedProducts(dbProducts: Product[]): Product[] {
       merged.unshift(lp);
     }
   }
-  return merged;
+
+  const allCats = getAllCombinedCategories([]);
+  return merged.map((prod) => normalizeProductDefaults(prod, allCats));
 }
 
 const LOCAL_SECTIONS_FILE = path.join(process.cwd(), "lib", ".local-sections.json");
@@ -517,11 +557,68 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   }
 
   const persisted = getPersistedSettings();
-  return {
+  const merged = {
     ...localStore.settings,
     ...dbSettings,
     ...(persisted || {}),
   };
+
+  if (
+    !merged.whatsapp_number ||
+    merged.whatsapp_number.replace(/[^0-9]/g, "") === "919061853542"
+  ) {
+    merged.whatsapp_number = "+919496833542";
+  }
+
+  return merged;
+}
+
+function normalizeSectionDefaults(s: WebsiteSection): WebsiteSection {
+  let updated = s;
+  if (updated.secondary_cta_url?.includes("919061853542")) {
+    updated = {
+      ...updated,
+      secondary_cta_url: updated.secondary_cta_url.replace("919061853542", "919496833542"),
+    };
+  }
+  if (updated.section_key === "hero") {
+    const isLegacyHeroUrl = (url?: string | null) =>
+      Boolean(
+        url &&
+          (url.includes("if4tk6fzoyyybuzccooh.webp") ||
+            url.includes("hero-ayurvedic.svg") ||
+            url.includes("hero-ayurvedic.png"))
+      );
+    const rawBanners = updated.meta_data?.hero_banners as
+      | Array<{ id: string; image_url: string; link?: string }>
+      | undefined;
+    const hasLegacyBanner =
+      isLegacyHeroUrl(updated.image_url) ||
+      isLegacyHeroUrl(updated.mobile_image_url) ||
+      (Array.isArray(rawBanners) && rawBanners.some((b) => isLegacyHeroUrl(b?.image_url)));
+    if (hasLegacyBanner) {
+      updated = {
+        ...updated,
+        image_url: isLegacyHeroUrl(updated.image_url)
+          ? "/images/hero-banner-premium.jpg"
+          : updated.image_url,
+        mobile_image_url: isLegacyHeroUrl(updated.mobile_image_url)
+          ? "/images/hero-banner-premium.jpg"
+          : updated.mobile_image_url,
+        meta_data: {
+          ...(updated.meta_data || {}),
+          hero_banners: Array.isArray(rawBanners)
+            ? rawBanners.map((b) =>
+                isLegacyHeroUrl(b?.image_url)
+                  ? { ...b, image_url: "/images/hero-banner-premium.jpg" }
+                  : b
+              )
+            : rawBanners,
+        },
+      };
+    }
+  }
+  return updated;
 }
 
 export async function getWebsiteSections(): Promise<WebsiteSection[]> {
@@ -554,6 +651,7 @@ export async function getWebsiteSections(): Promise<WebsiteSection[]> {
 
   return (merged.length > 0 ? merged : localStore.sections)
     .filter((s) => s.is_visible)
+    .map(normalizeSectionDefaults)
     .sort((a, b) => a.sort_order - b.sort_order);
 }
 
@@ -585,9 +683,9 @@ export async function getAllWebsiteSections(): Promise<WebsiteSection[]> {
     }
   }
 
-  return (merged.length > 0 ? merged : localStore.sections).sort(
-    (a, b) => a.sort_order - b.sort_order
-  );
+  return (merged.length > 0 ? merged : localStore.sections)
+    .map(normalizeSectionDefaults)
+    .sort((a, b) => a.sort_order - b.sort_order);
 }
 
 export async function getTrustPoints(): Promise<TrustPoint[]> {
@@ -660,10 +758,6 @@ export async function getProducts(options?: {
       query = query.eq("is_featured", true);
     }
 
-    if (options?.search) {
-      query = query.ilike("name", `%${options.search}%`);
-    }
-
     const { data, error } = await query;
     if (!error && data) {
       dbProducts = data as Product[];
@@ -686,12 +780,21 @@ export async function getProducts(options?: {
     );
   }
   if (options?.search) {
-    const s = options.search.toLowerCase();
-    products = products.filter(
-      (p) =>
-        p.name.toLowerCase().includes(s) ||
-        (p.short_description && p.short_description.toLowerCase().includes(s)) ||
-        (Array.isArray(p.ingredients) && p.ingredients.some((ing) => ing.toLowerCase().includes(s)))
+    const queryText = options.search;
+    products = products.filter((p) =>
+      matchesProductSearch(
+        {
+          name: p.name,
+          slug: p.slug,
+          short_description: p.short_description,
+          full_description: p.full_description,
+          categoryName: p.category?.name,
+          benefits: p.benefits,
+          ingredients: p.ingredients,
+          symptoms: getProductSymptomKeywords(p),
+        },
+        queryText
+      )
     );
   }
   return products.sort((a, b) => a.sort_order - b.sort_order);
@@ -726,7 +829,7 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
       .limit(1)
       .single();
     if (!error && data) {
-      return data as Product;
+      return normalizeProductDefaults(data as Product, getAllCombinedCategories([]));
     }
   } catch {
     // Fallback gracefully
@@ -899,6 +1002,31 @@ export async function getAllTestimonialsAdmin(): Promise<Testimonial[]> {
 }
 
 export async function getNavigationItems(): Promise<NavigationItem[]> {
+  const isNotOurApproach = (item: NavigationItem) =>
+    item.path !== "/about#approach" && item.label.trim().toLowerCase() !== "our approach";
+
+  const ensureBlogNavItem = (items: NavigationItem[]): NavigationItem[] => {
+    const filtered = items.filter(isNotOurApproach);
+    if (filtered.some((item) => item.path === "/blog")) {
+      return filtered;
+    }
+
+    const blogItem: NavigationItem = {
+      id: "nav-blog",
+      label: "Blog",
+      path: "/blog",
+      sort_order: 5,
+      is_active: true,
+    };
+    const contactIdx = filtered.findIndex((item) => item.path === "/contact");
+    if (contactIdx >= 0) {
+      const next = [...filtered];
+      next.splice(contactIdx, 0, blogItem);
+      return next;
+    }
+    return [...filtered, blogItem];
+  };
+
   try {
     const supabase = await createServerSupabaseClient();
     const { data, error } = await supabase
@@ -907,12 +1035,16 @@ export async function getNavigationItems(): Promise<NavigationItem[]> {
       .eq("is_active", true)
       .order("sort_order", { ascending: true });
     if (!error && data && data.length > 0) {
-      return data as NavigationItem[];
+      return ensureBlogNavItem(data as NavigationItem[]);
     }
   } catch {
     // Fallback gracefully
   }
-  return localStore.navigationItems.filter((n) => n.is_active).sort((a, b) => a.sort_order - b.sort_order);
+  return ensureBlogNavItem(
+    localStore.navigationItems
+      .filter((n) => n.is_active)
+      .sort((a, b) => a.sort_order - b.sort_order)
+  );
 }
 
 export async function getEnquiries(options?: {
