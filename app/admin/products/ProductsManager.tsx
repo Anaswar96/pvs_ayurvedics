@@ -240,14 +240,14 @@ export default function ProductsManager({
           )
         );
         if (data.persisted_to_db === false) {
-          showToast("Changes saved & live on website! (To sync Supabase cloud DB, run fix_rls_permissions.sql)", "success");
+          showToast("Changes saved locally for preview. Configure Supabase keys to sync cloud DB.", "success");
         } else {
           showToast("Product updated and saved successfully!");
         }
       } else {
         setProducts((prev) => [savedProduct, ...prev]);
         if (data.persisted_to_db === false) {
-          showToast("Product created & live on website! (To sync Supabase cloud DB, run fix_rls_permissions.sql)", "success");
+          showToast("Product created locally for preview. Configure Supabase keys to sync cloud DB.", "success");
         } else {
           showToast("New product created and saved successfully!");
         }

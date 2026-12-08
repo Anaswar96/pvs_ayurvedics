@@ -1,5 +1,6 @@
 import React from "react";
 import AdminClientLayout from "./AdminClientLayout";
+import { getVerifiedAdminSession } from "@/lib/auth/admin";
 import { getEnquiries } from "@/lib/supabase/queries";
 
 export default async function AdminLayout({
@@ -7,11 +8,20 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const enquiries = await getEnquiries();
-  const newCount = enquiries.filter((e) => e.status === "New").length;
+  const session = await getVerifiedAdminSession();
+  let newCount = 0;
+
+  if (session) {
+    const enquiries = await getEnquiries();
+    newCount = enquiries.filter((e) => e.status === "New").length;
+  }
 
   return (
-    <AdminClientLayout newEnquiriesCount={newCount}>
+    <AdminClientLayout
+      newEnquiriesCount={newCount}
+      adminEmail={session?.email}
+      adminName={session?.name}
+    >
       {children}
     </AdminClientLayout>
   );

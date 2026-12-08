@@ -1,4 +1,19 @@
 import { createServerSupabaseClient } from "./server";
+import { createAdminClient } from "./admin";
+
+async function getAdminReadClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (
+    url &&
+    url !== "https://placeholder.supabase.co" &&
+    serviceKey &&
+    serviceKey !== "dummy_service_role_key"
+  ) {
+    return createAdminClient();
+  }
+  return await createServerSupabaseClient();
+}
 import {
   SiteSettings,
   WebsiteSection,
@@ -658,7 +673,7 @@ export async function getWebsiteSections(): Promise<WebsiteSection[]> {
 export async function getAllWebsiteSections(): Promise<WebsiteSection[]> {
   let dbSections: WebsiteSection[] = [];
   try {
-    const supabase = await createServerSupabaseClient();
+    const supabase = await getAdminReadClient();
     const { data, error } = await supabase
       .from("website_sections")
       .select("*")
@@ -726,7 +741,7 @@ export async function getCategories(): Promise<Category[]> {
 export async function getAllCategories(): Promise<Category[]> {
   let dbCategories: Category[] = [];
   try {
-    const supabase = await createServerSupabaseClient();
+    const supabase = await getAdminReadClient();
     const { data, error } = await supabase
       .from("categories")
       .select("*")
@@ -803,7 +818,7 @@ export async function getProducts(options?: {
 export async function getAllProductsAdmin(): Promise<Product[]> {
   let dbProducts: Product[] = [];
   try {
-    const supabase = await createServerSupabaseClient();
+    const supabase = await getAdminReadClient();
     const { data, error } = await supabase
       .from("products")
       .select("*, category:categories(*)")
@@ -860,7 +875,7 @@ export async function getServices(): Promise<Service[]> {
 export async function getAllServicesAdmin(): Promise<Service[]> {
   let dbServices: Service[] = [];
   try {
-    const supabase = await createServerSupabaseClient();
+    const supabase = await getAdminReadClient();
     const { data, error } = await supabase
       .from("services")
       .select("*")
@@ -917,7 +932,7 @@ export async function getBanners(placement = "home_sidebar"): Promise<Banner[]> 
 export async function getAllBannersAdmin(): Promise<Banner[]> {
   let dbBanners: Banner[] = [];
   try {
-    const supabase = await createServerSupabaseClient();
+    const supabase = await getAdminReadClient();
     const { data, error } = await supabase
       .from("banners")
       .select("*")
@@ -952,7 +967,7 @@ export async function getAnnouncements(): Promise<Announcement[]> {
 export async function getAllAnnouncementsAdmin(): Promise<Announcement[]> {
   let dbAnnouncements: Announcement[] = [];
   try {
-    const supabase = await createServerSupabaseClient();
+    const supabase = await getAdminReadClient();
     const { data, error } = await supabase
       .from("announcements")
       .select("*")
@@ -987,7 +1002,7 @@ export async function getTestimonials(): Promise<Testimonial[]> {
 export async function getAllTestimonialsAdmin(): Promise<Testimonial[]> {
   let dbTestimonials: Testimonial[] = [];
   try {
-    const supabase = await createServerSupabaseClient();
+    const supabase = await getAdminReadClient();
     const { data, error } = await supabase
       .from("testimonials")
       .select("*")
@@ -1052,7 +1067,7 @@ export async function getEnquiries(options?: {
   search?: string;
 }): Promise<Enquiry[]> {
   try {
-    const supabase = await createServerSupabaseClient();
+    const supabase = await getAdminReadClient();
     let query = supabase.from("enquiries").select("*").order("created_at", { ascending: false });
 
     if (options?.status && options.status !== "All") {

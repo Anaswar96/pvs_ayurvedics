@@ -1,5 +1,6 @@
 import React from "react";
 import ContentManager from "./ContentManager";
+import { requireAdminSession } from "@/lib/auth/admin";
 import {
   getAllWebsiteSections,
   getTrustPoints,
@@ -16,6 +17,8 @@ export const metadata = {
 };
 
 export default async function AdminContentPage() {
+  await requireAdminSession();
+
   const [
     sections,
     trustPoints,

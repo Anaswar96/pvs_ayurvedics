@@ -9,14 +9,13 @@ import {
   Megaphone,
   PlusCircle,
   ArrowRight,
-  Clock,
   Phone,
   MessageCircle,
 } from "lucide-react";
+import { requireAdminSession } from "@/lib/auth/admin";
 import {
   getAdminStats,
   getEnquiries,
-  getAllProductsAdmin,
 } from "@/lib/supabase/queries";
 import { formatDateTime, getWhatsAppLink } from "@/lib/utils";
 
@@ -25,14 +24,14 @@ export const metadata = {
 };
 
 export default async function AdminDashboardPage() {
-  const [stats, enquiries, products] = await Promise.all([
+  await requireAdminSession();
+
+  const [stats, enquiries] = await Promise.all([
     getAdminStats(),
     getEnquiries(),
-    getAllProductsAdmin(),
   ]);
 
   const recentEnquiries = enquiries.slice(0, 5);
-  const recentProducts = products.slice(0, 4);
 
   const statCards = [
     {

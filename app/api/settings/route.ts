@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
+import { requireAdminApi } from "@/lib/auth/admin";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { SiteSettings } from "@/lib/types";
 import { saveSiteSettingsToLocalStore } from "@/lib/supabase/queries";
 
 export async function POST(req: NextRequest) {
+  const auth = await requireAdminApi();
+  if (auth.errorResponse) return auth.errorResponse;
+
   try {
     const body = (await req.json()) as Partial<SiteSettings>;
 
@@ -74,8 +78,8 @@ export async function POST(req: NextRequest) {
         if (!insertRes.error) dbSuccess = true;
         else dbErrorMsg = insertRes.error.message;
       }
-    } catch (dbErr: any) {
-      dbErrorMsg = dbErr?.message || String(dbErr);
+    } catch (dbErr: unknown) {
+      dbErrorMsg = dbErr instanceof Error ? dbErr.message : String(dbErr);
       console.warn("Supabase settings update issue:", dbErr);
     }
 

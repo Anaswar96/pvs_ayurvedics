@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
+import { requireAdminApi } from "@/lib/auth/admin";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { Product } from "@/lib/types";
 import { saveProductToLocalStore, deleteProductFromLocalStore } from "@/lib/supabase/queries";
@@ -50,6 +51,9 @@ function purgeCaches(slug?: string) {
 
 // POST: Create a new product
 export async function POST(req: NextRequest) {
+  const auth = await requireAdminApi();
+  if (auth.errorResponse) return auth.errorResponse;
+
   try {
     const body = await req.json();
     const sanitized = sanitizeProductPayload(body);
@@ -73,8 +77,8 @@ export async function POST(req: NextRequest) {
         dbErrorMsg = error.message;
         console.warn("Supabase product insert warning:", error.message);
       }
-    } catch (dbErr: any) {
-      dbErrorMsg = dbErr?.message || String(dbErr);
+    } catch (dbErr: unknown) {
+      dbErrorMsg = dbErr instanceof Error ? dbErr.message : String(dbErr);
       console.warn("Database connection issue, saving locally:", dbErr);
     }
 
@@ -100,7 +104,7 @@ export async function POST(req: NextRequest) {
       db_warning: !dbSuccess ? dbErrorMsg : undefined,
       message: dbSuccess
         ? "Product created successfully in database!"
-        : "Product saved to local storage! Run fix_rls_permissions.sql in Supabase SQL editor to sync with cloud DB.",
+        : "Product saved locally! Configure Supabase env vars (including SUPABASE_SERVICE_ROLE_KEY) to persist in cloud DB.",
     });
   } catch (err: unknown) {
     console.error("Failed to create product:", err);
@@ -113,6 +117,9 @@ export async function POST(req: NextRequest) {
 
 // PUT / PATCH: Update an existing product
 export async function PUT(req: NextRequest) {
+  const auth = await requireAdminApi();
+  if (auth.errorResponse) return auth.errorResponse;
+
   try {
     const body = await req.json();
     const id = body.id;
@@ -155,8 +162,8 @@ export async function PUT(req: NextRequest) {
         dbErrorMsg = error.message;
         console.warn("Supabase product update warning:", error.message);
       }
-    } catch (dbErr: any) {
-      dbErrorMsg = dbErr?.message || String(dbErr);
+    } catch (dbErr: unknown) {
+      dbErrorMsg = dbErr instanceof Error ? dbErr.message : String(dbErr);
       console.warn("Database connection issue during product update:", dbErr);
     }
 
@@ -194,6 +201,9 @@ export async function PUT(req: NextRequest) {
 
 // DELETE: Delete a product
 export async function DELETE(req: NextRequest) {
+  const auth = await requireAdminApi();
+  if (auth.errorResponse) return auth.errorResponse;
+
   try {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id");

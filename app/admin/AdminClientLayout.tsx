@@ -8,11 +8,15 @@ import AdminHeader from "@/components/admin/AdminHeader";
 interface AdminClientLayoutProps {
   children: React.ReactNode;
   newEnquiriesCount: number;
+  adminEmail?: string;
+  adminName?: string;
 }
 
 export default function AdminClientLayout({
   children,
   newEnquiriesCount,
+  adminEmail,
+  adminName,
 }: AdminClientLayoutProps) {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const pathname = usePathname();
@@ -47,7 +51,11 @@ export default function AdminClientLayout({
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        <AdminHeader onToggleSidebar={() => setMobileSidebarOpen(!mobileSidebarOpen)} />
+        <AdminHeader
+          onToggleSidebar={() => setMobileSidebarOpen(!mobileSidebarOpen)}
+          adminEmail={adminEmail}
+          adminName={adminName}
+        />
         <main className="flex-1 overflow-y-auto p-3 sm:p-6 lg:p-8 bg-stone-50">
           <div className="max-w-7xl mx-auto space-y-5 sm:space-y-6">{children}</div>
         </main>

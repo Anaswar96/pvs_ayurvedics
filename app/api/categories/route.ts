@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
+import { requireAdminApi } from "@/lib/auth/admin";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { Category } from "@/lib/types";
 import { saveCategoryToLocalStore, deleteCategoryFromLocalStore } from "@/lib/supabase/queries";
@@ -32,6 +33,9 @@ function purgeCaches() {
 
 // POST: Create category
 export async function POST(req: NextRequest) {
+  const auth = await requireAdminApi();
+  if (auth.errorResponse) return auth.errorResponse;
+
   try {
     const body = await req.json();
     const sanitized = sanitizeCategoryPayload(body);
@@ -76,6 +80,9 @@ export async function POST(req: NextRequest) {
 
 // PUT: Update category
 export async function PUT(req: NextRequest) {
+  const auth = await requireAdminApi();
+  if (auth.errorResponse) return auth.errorResponse;
+
   try {
     const body = await req.json();
     const id = body.id;
@@ -139,6 +146,9 @@ export async function PUT(req: NextRequest) {
 
 // DELETE: Delete category
 export async function DELETE(req: NextRequest) {
+  const auth = await requireAdminApi();
+  if (auth.errorResponse) return auth.errorResponse;
+
   try {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id");

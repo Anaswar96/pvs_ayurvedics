@@ -55,10 +55,20 @@ export default function AdminSidebar({
     { label: "Media Library", href: "/admin/media", icon: Images },
   ];
 
-  const handleLogout = () => {
-    document.cookie = "pvs_admin_auth=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
-    router.push("/admin/login");
-    router.refresh();
+  const [signingOut, setSigningOut] = React.useState(false);
+
+  const handleLogout = async () => {
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } catch {
+      // Redirect to login regardless
+    } finally {
+      document.cookie = "pvs_admin_auth=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+      router.replace("/admin/login");
+      router.refresh();
+    }
   };
 
   return (
@@ -165,10 +175,11 @@ export default function AdminSidebar({
         <button
           type="button"
           onClick={handleLogout}
-          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-red-300 hover:bg-red-950/40 hover:text-red-200 transition-colors text-left"
+          disabled={signingOut}
+          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-red-300 hover:bg-red-950/40 hover:text-red-200 transition-colors text-left disabled:opacity-60"
         >
           <LogOut className="w-4 h-4 text-red-400" />
-          <span>Sign Out</span>
+          <span>{signingOut ? "Signing Out..." : "Sign Out"}</span>
         </button>
       </div>
     </aside>

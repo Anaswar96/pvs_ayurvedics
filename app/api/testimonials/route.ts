@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
+import { requireAdminApi } from "@/lib/auth/admin";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { Testimonial } from "@/lib/types";
 import { saveTestimonialToLocalStore, deleteTestimonialFromLocalStore } from "@/lib/supabase/queries";
@@ -29,6 +30,9 @@ function purgeCaches() {
 
 // POST: Create testimonial
 export async function POST(req: NextRequest) {
+  const auth = await requireAdminApi();
+  if (auth.errorResponse) return auth.errorResponse;
+
   try {
     const body = await req.json();
     const sanitized = sanitizeTestimonialPayload(body);
@@ -73,6 +77,9 @@ export async function POST(req: NextRequest) {
 
 // PUT: Update testimonial
 export async function PUT(req: NextRequest) {
+  const auth = await requireAdminApi();
+  if (auth.errorResponse) return auth.errorResponse;
+
   try {
     const body = await req.json();
     const id = body.id;
@@ -129,6 +136,9 @@ export async function PUT(req: NextRequest) {
 
 // DELETE: Delete testimonial
 export async function DELETE(req: NextRequest) {
+  const auth = await requireAdminApi();
+  if (auth.errorResponse) return auth.errorResponse;
+
   try {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id");

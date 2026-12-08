@@ -1,20 +1,54 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import {
+  ADMIN_SESSION_COOKIE,
+  getSessionSecret,
+  hasSupabaseSessionCookie,
+  isSupabaseAuthEnvConfigured,
+  sanitizeAdminRedirectPath,
+  verifyAdminSessionToken,
+} from "@/lib/auth/session-token";
 
-// This function can be marked `async` if using `await` inside
-export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+async function hasOptimisticAdminAuth(request: NextRequest): Promise<boolean> {
+  const token = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
+  if (token) {
+    const verified = await verifyAdminSessionToken(token);
+    if (verified) return true;
+  }
 
-  // Only protect /admin routes, exempt /admin/login and API routes
-  if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
-    const authCookie = request.cookies.get("pvs_admin_auth")?.value;
-    const sbToken = request.cookies.get("sb-access-token")?.value;
-
-    if (!authCookie && !sbToken) {
-      const loginUrl = new URL("/admin/login", request.url);
-      loginUrl.searchParams.set("redirect", pathname);
-      return NextResponse.redirect(loginUrl);
+  // When only Supabase URL + anon key are configured (without a signing secret),
+  // allow Supabase SSR auth cookie optimistically; Server Components verify getUser().
+  if (!getSessionSecret() && isSupabaseAuthEnvConfigured()) {
+    const cookieNames = request.cookies.getAll().map((c) => c.name);
+    if (hasSupabaseSessionCookie(cookieNames)) {
+      return true;
     }
+  }
+
+  return false;
+}
+
+export async function proxy(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+
+  if (!pathname.startsWith("/admin")) {
+    return NextResponse.next();
+  }
+
+  const isAuthenticated = await hasOptimisticAdminAuth(request);
+
+  if (pathname === "/admin/login") {
+    if (isAuthenticated) {
+      const target = sanitizeAdminRedirectPath(request.nextUrl.searchParams.get("redirect"));
+      return NextResponse.redirect(new URL(target, request.url));
+    }
+    return NextResponse.next();
+  }
+
+  if (!isAuthenticated) {
+    const loginUrl = new URL("/admin/login", request.url);
+    loginUrl.searchParams.set("redirect", `${pathname}${search}`);
+    return NextResponse.redirect(loginUrl);
   }
 
   return NextResponse.next();
